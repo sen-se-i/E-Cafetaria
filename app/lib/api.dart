@@ -1,0 +1,52 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+class Api {
+  static String baseUrl = 'http://127.0.0.1:3000';
+  static String? token;
+  static Map<String, dynamic>? user;
+
+  static Future<void> loadServer() async {
+    final p = await SharedPreferences.getInstance();
+    baseUrl = p.getString('server') ?? baseUrl;
+  }
+
+  static Future<void> saveServer(String url) async {
+    baseUrl = url.trim().replaceAll(RegExp(r'/+$'), '');
+    final p = await SharedPreferences.getInstance();
+    await p.setString('server', baseUrl);
+  }
+
+  static Future<dynamic> call(String method, String path, [Map<String, dynamic>? body]) async {
+    final uri = Uri.parse('$baseUrl$path');
+    final headers = {
+      'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+    http.Response r;
+    try {
+      final req = http.Request(method, uri)..headers.addAll(headers);
+      if (body != null) req.body = jsonEncode(body);
+      r = await http.Response.fromStream(await req.send().timeout(const Duration(seconds: 8)));
+    } catch (_) {
+      throw 'Cannot reach server';
+    }
+    final data = jsonDecode(r.body);
+    if (r.statusCode >= 400) throw (data is Map ? data['error'] : null) ?? 'Error ${r.statusCode}';
+    return data;
+  }
+
+  static Future<void> login(String email, String pw, String role, {String? name}) async {
+    final d = name == null
+        ? await call('POST', '/auth/login', {'email': email, 'password': pw, 'role': role})
+        : await call('POST', '/auth/register', {'email': email, 'password': pw, 'name': name, 'role': role});
+    token = d['token'];
+    user = d['user'];
+  }
+
+  static void logout() {
+    token = null;
+    user = null;
+  }
+}
