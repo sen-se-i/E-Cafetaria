@@ -28,7 +28,7 @@ class Api {
     try {
       final req = http.Request(method, uri)..headers.addAll(headers);
       if (body != null) req.body = jsonEncode(body);
-      r = await http.Response.fromStream(await req.send().timeout(const Duration(seconds: 8)));
+      r = await http.Response.fromStream(await req.send().timeout(const Duration(seconds: 15)));
     } catch (_) {
       throw 'Cannot reach server';
     }
@@ -37,10 +37,13 @@ class Api {
     return data;
   }
 
-  static Future<void> login(String email, String pw, String role, {String? name}) async {
+  static Future<Map<String, dynamic>> sendOtp(String email, String role) async =>
+      Map<String, dynamic>.from(await call('POST', '/auth/send-otp', {'email': email, 'role': role}));
+
+  static Future<void> login(String email, String pw, String role, {String? name, String? otp}) async {
     final d = name == null
         ? await call('POST', '/auth/login', {'email': email, 'password': pw, 'role': role})
-        : await call('POST', '/auth/register', {'email': email, 'password': pw, 'name': name, 'role': role});
+        : await call('POST', '/auth/register', {'email': email, 'password': pw, 'name': name, 'otp': otp, 'role': role});
     token = d['token'];
     user = d['user'];
   }

@@ -4,8 +4,8 @@
 | :--- | :--- |
 | **System Name** | E-Cafetaria (Automated Canteen Management System) |
 | **Document Type** | Stakeholder & Technical System Specification |
-| **Current Version** | **v1.2** |
-| **Date** | November 27, 2026 |
+| **Current Version** | **v1.3** |
+| **Date** | December 5, 2026 |
 | **Target Platform** | Android (Flutter Dual-APK Release) & Local Node.js Server |
 | **Database Engine** | SQLite (`node:sqlite`, local file storage) |
 | **Status** | Production Prototype — Ready for Stakeholder Review & Pilot |
@@ -59,7 +59,8 @@ This section records the iterative releases and stakeholder-driven patches deliv
 | :--- | :--- | :--- |
 | **v1.0** | **Initial Baseline Release** | Delivered the core end-to-end E-Cafetaria prototype: local Node.js + SQLite backend (`server.js`), minimal Android APK (`E-Cafetaria`), front-screen role selector (`Student` / `Admin`), digital menu, Cash (6-digit code) & Online payment flows, live order queue, single-use QR generation/redemption, menu management, and daily sales reporting. Removed non-Android build targets for a minimal footprint. |
 | **v1.1** | **Stakeholder Patch — Account Creation** | **Change requested during stakeholder review:** Enabled self-service **Create account** registration for **both Student and Admin** users (previously restricted to Students only). Updated `POST /auth/register` in the backend to persist role-bound accounts (`student` or `admin`) securely in SQLite with salted password hashes. |
-| **v1.2** | **Dual-APK Split Release (Current)** | **Operational separation:** Split the single unified app into two independent Android APKs built from a single codebase using Android product flavors (`student` and `admin`). Removed the front role-selection screen completely so each APK opens directly to its dedicated Login/Register screen while maintaining an identical, minimal user interface. Both APKs have distinct package IDs and can be installed side-by-side on the same device. |
+| **v1.2** | **Dual-APK Split Release** | **Operational separation:** Split the single unified app into two independent Android APKs built from a single codebase using Android product flavors (`student` and `admin`). Removed the front role-selection screen completely so each APK opens directly to its dedicated Login/Register screen while maintaining an identical, minimal user interface. Both APKs have distinct package IDs and can be installed side-by-side on the same device. |
+| **v1.3** | **Email OTP Verification (Current)** | **Verified registration via Gmail SMTP:** Added 2-step email OTP verification (`POST /auth/send-otp` + `POST /auth/register`) for both Student and Admin account creation using `nodemailer` and a configurable Gmail App Password (`server/.env`). OTPs expire after 10 minutes with a 5-attempt limit and console fallback for offline testing. |
 
 ---
 
@@ -180,6 +181,14 @@ erDiagram
         INTEGER user_id FK
     }
 
+    OTPS {
+        TEXT email PK
+        TEXT code
+        TEXT role
+        INTEGER expires_at
+        INTEGER attempts
+    }
+
     MENU {
         INTEGER id PK
         TEXT name
@@ -215,7 +224,8 @@ Base URL: `http://<server-host>:3000` (all request/response payloads use `applic
 
 | Method | Endpoint | Allowed Role | Description |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/auth/register` | Public | Register a new `student` or `admin` account (`{ name, email, password, role }`). |
+| `POST` | `/auth/send-otp` | Public | Generate and email a 6-digit registration OTP via Gmail SMTP (`{ email, role }`). |
+| `POST` | `/auth/register` | Public | Verify OTP and register a new `student` or `admin` account (`{ name, email, otp, password, role }`). |
 | `POST` | `/auth/login` | Public | Authenticate with role enforcement (`{ email, password, role }`); returns Bearer `token`. |
 | `GET` | `/menu` | `student`, `admin` | Retrieve full menu sorted by category and name. |
 | `POST` | `/menu` | `admin` | Add a new menu item (`{ name, category, price }`). |
@@ -251,7 +261,16 @@ canteen/
     └── android/app/build.gradle.kts
 ```
 
-### 9.2 Running the Local Backend
+### 9.2 Configuring Gmail OTP & Running the Local Backend
+1. In your Google Account, enable **2-Step Verification** and generate a 16-character **App Password** (under *Security → App passwords*).
+2. Open `c:\Users\Qbits\Documents\canteen\server\.env` (copied from `.env.example`) and set your credentials:
+   ```env
+   GMAIL_USER=yourgmail@gmail.com
+   GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+   PORT=3000
+   ```
+   *(If left as placeholder, OTP codes are printed to the server console for local testing.)*
+3. Start the server:
 ```powershell
 cd c:\Users\Qbits\Documents\canteen\server
 node server.js

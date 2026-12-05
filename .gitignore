@@ -1,5 +1,7 @@
-# Local database
+# Local database & secrets
 server/canteen.db*
+server/.env
+server/node_modules/
 
 # Built APKs (built via documented flutter build commands)
 apk/
@@ -9,5 +11,6 @@ app/build/
 app/.dart_tool/
 app/.flutter-plugins-dependencies
 app/android/.gradle/
+app/android/.kotlin/
 app/android/local.properties
 *.log

@@ -1,19 +1,54 @@
-// E-Cafetaria local backend (Node 22+ built-in sqlite, zero npm deps)
+// E-Cafetaria local backend (Node 22+ built-in sqlite, nodemailer for Gmail OTP)
+const fs = require('fs');
 const http = require('http');
 const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 const { DatabaseSync } = require('node:sqlite');
+
+const envPath = __dirname + '/.env';
+if (fs.existsSync(envPath)) {
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith('#')) continue;
+    const eq = t.indexOf('=');
+    if (eq > 0) {
+      const k = t.slice(0, eq).trim();
+      const v = t.slice(eq + 1).trim();
+      if (!(k in process.env)) process.env[k] = v;
+    }
+  }
+}
+
 const db = new DatabaseSync(__dirname + '/canteen.db');
 const PORT = process.env.PORT || 3000;
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT, role TEXT, salt TEXT, hash TEXT);
 CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER);
+CREATE TABLE IF NOT EXISTS otps(email TEXT PRIMARY KEY, code TEXT, role TEXT, expires_at INTEGER, attempts INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS menu(id INTEGER PRIMARY KEY, name TEXT, category TEXT, price REAL, available INTEGER DEFAULT 1);
 CREATE TABLE IF NOT EXISTS orders(
   id INTEGER PRIMARY KEY, user_id INTEGER, day TEXT, token_no INTEGER, code TEXT,
   items TEXT, total REAL, method TEXT, paid INTEGER DEFAULT 0,
   status TEXT, qr_secret TEXT, redeemed INTEGER DEFAULT 0, created_at TEXT, paid_at TEXT, redeemed_at TEXT);
 `);
+
+async function sendOtpMail(toEmail, otp, role) {
+  const user = (process.env.GMAIL_USER || '').trim();
+  const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+  if (!user || !pass || user === 'yourgmail@gmail.com' || pass.startsWith('xxxx')) {
+    console.log(`[OTP] ${toEmail} (${role}): ${otp}`);
+    return false;
+  }
+  const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
+  await transporter.sendMail({
+    from: `"E-Cafetaria" <${user}>`,
+    to: toEmail,
+    subject: 'E-Cafetaria Verification Code',
+    text: `Your E-Cafetaria (${role}) verification code is: ${otp}\n\nThis code expires in 10 minutes.`,
+  });
+  return true;
+}
 
 const hashPw = (pw, salt) => crypto.scryptSync(pw, salt, 32).toString('hex');
 function addUser(email, name, role, pw) {
@@ -45,15 +80,52 @@ function pub(o, withQr) {
 
 const routes = [];
 const route = (m, p, roles, fn) => routes.push({ m, re: new RegExp('^' + p.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), roles, fn });
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+route('POST', '/auth/send-otp', null, async ({ body }) => {
+  const email = String(body.email || '').trim().toLowerCase();
+  const role = body.role === 'admin' ? 'admin' : 'student';
+  if (!emailRe.test(email)) throw new HttpErr(400, 'Enter a valid email');
+  if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email)) throw new HttpErr(409, 'Email already registered');
+  const code = String(crypto.randomInt(100000, 999999));
+  const expiresAt = Date.now() + 10 * 60 * 1000;
+  db.prepare('INSERT OR REPLACE INTO otps(email,code,role,expires_at,attempts) VALUES(?,?,?,?,0)').run(email, code, role, expiresAt);
+  let emailed;
+  try {
+    emailed = await sendOtpMail(email, code, role);
+  } catch (err) {
+    console.error('SMTP error:', err.message);
+    throw new HttpErr(502, 'Failed to send OTP email. Check server Gmail settings');
+  }
+  return { ok: true, emailed };
+});
 
 route('POST', '/auth/register', null, ({ body }) => {
   const email = String(body.email || '').trim().toLowerCase();
   const name = String(body.name || '').trim();
   const password = String(body.password || '');
+  const otp = String(body.otp || '').trim();
   const role = body.role === 'admin' ? 'admin' : 'student';
-  if (!email.includes('@') || !name || password.length < 4) throw new HttpErr(400, 'Valid email, name and password (min 4) required');
+  if (!emailRe.test(email) || !name || password.length < 4 || !otp) {
+    throw new HttpErr(400, 'Name, valid email, OTP and password (min 4) required');
+  }
+  const row = db.prepare('SELECT * FROM otps WHERE email=? AND role=?').get(email, role);
+  if (!row) throw new HttpErr(400, 'Request OTP first');
+  if (Date.now() > row.expires_at) {
+    db.prepare('DELETE FROM otps WHERE email=?').run(email);
+    throw new HttpErr(400, 'OTP expired. Request a new code');
+  }
+  if (row.attempts >= 5) {
+    db.prepare('DELETE FROM otps WHERE email=?').run(email);
+    throw new HttpErr(429, 'Too many attempts. Request a new OTP');
+  }
+  if (row.code !== otp) {
+    db.prepare('UPDATE otps SET attempts = attempts + 1 WHERE email=?').run(email);
+    throw new HttpErr(400, 'Invalid OTP');
+  }
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email)) throw new HttpErr(409, 'Email already registered');
   addUser(email, name, role, password);
+  db.prepare('DELETE FROM otps WHERE email=?').run(email);
   return login(email, password, role);
 });
 
@@ -152,7 +224,7 @@ http.createServer(async (req, res) => {
         if (!user) throw new HttpErr(401, 'Please login');
         if (!r.roles.includes(user.role)) throw new HttpErr(403, 'Not allowed');
       }
-      return send(res, 200, r.fn({ body: await readBody(req), params: mt.groups || {}, user }));
+      return send(res, 200, await r.fn({ body: await readBody(req), params: mt.groups || {}, user }));
     }
     throw new HttpErr(404, 'Not found');
   } catch (e) {

@@ -54,7 +54,8 @@ class _LoginPageState extends State<LoginPage> {
   final email = TextEditingController();
   final pw = TextEditingController();
   final name = TextEditingController();
-  bool register = false, busy = false;
+  final otp = TextEditingController();
+  bool register = false, otpSent = false, busy = false;
 
   Future<void> editServer() async {
     final c = TextEditingController(text: Api.baseUrl);
@@ -72,10 +73,32 @@ class _LoginPageState extends State<LoginPage> {
     if (ok == true) await Api.saveServer(c.text);
   }
 
+  Future<void> requestOtp() async {
+    if (name.text.trim().isEmpty || !email.text.contains('@')) {
+      return toast(context, 'Enter name and valid email');
+    }
+    setState(() => busy = true);
+    try {
+      final res = await Api.sendOtp(email.text.trim(), widget.role);
+      if (!mounted) return;
+      setState(() => otpSent = true);
+      toast(context, res['emailed'] == true ? 'OTP sent to email' : 'OTP logged on server');
+    } catch (e) {
+      if (mounted) toast(context, '$e');
+    }
+    if (mounted) setState(() => busy = false);
+  }
+
   Future<void> submit() async {
     setState(() => busy = true);
     try {
-      await Api.login(email.text.trim(), pw.text, widget.role, name: register ? name.text.trim() : null);
+      await Api.login(
+        email.text.trim(),
+        pw.text,
+        widget.role,
+        name: register ? name.text.trim() : null,
+        otp: register ? otp.text.trim() : null,
+      );
       if (!mounted) return;
       final page = widget.role == 'admin' ? const AdminHome() : const StudentHome();
       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => page), (_) => false);
@@ -98,21 +121,33 @@ class _LoginPageState extends State<LoginPage> {
             const SizedBox(height: 8),
             Text(isAdmin ? 'E-Cafetaria Admin' : 'E-Cafetaria', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
             const SizedBox(height: 24),
-            if (register) ...[
+            if (!register) ...[
+              TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder())),
+              const SizedBox(height: 12),
+              TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder())),
+              const SizedBox(height: 16),
+              SizedBox(width: double.infinity, height: 48, child: FilledButton(onPressed: busy ? null : submit, child: const Text('Login'))),
+            ] else if (!otpSent) ...[
               TextField(controller: name, decoration: const InputDecoration(labelText: 'Name', border: OutlineInputBorder())),
               const SizedBox(height: 12),
+              TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder())),
+              const SizedBox(height: 16),
+              SizedBox(width: double.infinity, height: 48, child: FilledButton(onPressed: busy ? null : requestOtp, child: const Text('Send OTP'))),
+            ] else ...[
+              Text(email.text.trim(), style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 12),
+              TextField(controller: otp, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'OTP', border: OutlineInputBorder())),
+              const SizedBox(height: 12),
+              TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder())),
+              const SizedBox(height: 16),
+              SizedBox(width: double.infinity, height: 48, child: FilledButton(onPressed: busy ? null : submit, child: const Text('Register'))),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                TextButton(onPressed: busy ? null : requestOtp, child: const Text('Resend OTP')),
+                TextButton(onPressed: busy ? null : () => setState(() { otpSent = false; otp.clear(); }), child: const Text('Back')),
+              ]),
             ],
-            TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder())),
-            const SizedBox(height: 12),
-            TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder())),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: FilledButton(onPressed: busy ? null : submit, child: Text(register ? 'Register' : 'Login')),
-            ),
             TextButton(
-              onPressed: () => setState(() => register = !register),
+              onPressed: busy ? null : () => setState(() { register = !register; otpSent = false; otp.clear(); }),
               child: Text(register ? 'Login' : 'Create account'),
             ),
           ]),
