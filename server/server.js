@@ -59,15 +59,15 @@ if (!db.prepare('SELECT 1 FROM users LIMIT 1').get()) {
   addUser('admin@ecafetaria.com', 'Admin', 'admin', 'admin123');
   addUser('student@ecafetaria.com', 'Student', 'student', '1234');
   const m = db.prepare('INSERT INTO menu(name,category,price) VALUES(?,?,?)');
-  [['Rice + Chicken', 'Meals', 90], ['Rice + Egg Curry', 'Meals', 60], ['Khichuri', 'Meals', 70],
-   ['Singara', 'Snacks', 10], ['Samosa', 'Snacks', 10], ['Burger', 'Snacks', 80],
-   ['Tea', 'Drinks', 15], ['Coffee', 'Drinks', 30], ['Water', 'Drinks', 15]].forEach(r => m.run(...r));
+  [['ভাত + মুরগি', 'দুপুরের খাবার', 90], ['ভাত + ডিম ভুনা', 'দুপুরের খাবার', 60], ['খিচুড়ি', 'দুপুরের খাবার', 70],
+   ['সিঙ্গারা', 'নাস্তা', 10], ['সমুচা', 'নাস্তা', 10], ['বার্গার', 'নাস্তা', 80],
+   ['চা', 'পানীয়', 15], ['কফি', 'পানীয়', 30], ['পানি', 'পানীয়', 15]].forEach(r => m.run(...r));
   console.log('Seeded: admin@ecafetaria.com / admin123, student@ecafetaria.com / 1234');
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
 const now = () => new Date().toISOString();
-const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
+const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
 class HttpErr extends Error { constructor(c, m) { super(m); this.c = c; } }
 const readBody = req => new Promise(r => { let d = ''; req.on('data', c => d += c); req.on('end', () => { try { r(JSON.parse(d || '{}')); } catch { r({}); } }); });
 

@@ -230,7 +230,8 @@ class _MenuTabState extends State<MenuTab> {
       builder: (c) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(title: Text(taka(total), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold))),
-          ListTile(leading: const Icon(Icons.phone_android), title: const Text('Pay Online'), onTap: () => Navigator.pop(c, 'online')),
+          ListTile(leading: const Icon(Icons.phone_android), title: const Text('Pay with bKash'), onTap: () {}),
+          ListTile(leading: const Icon(Icons.account_balance_wallet), title: const Text('Pay with Nagad'), onTap: () {}),
           ListTile(leading: const Icon(Icons.payments), title: const Text('Pay Cash'), onTap: () => Navigator.pop(c, 'cash')),
         ]),
       ),
