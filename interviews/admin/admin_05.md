@@ -1,15 +1,16 @@
 # Admin Interview 05 — Farhana Yasmin
 
-- **Role:** Assistant Supervisor (2 years experience)
-- **App Tested:** E-Cafetaria Admin (v1.3)
+- **Role:** Assistant Manager (Administrative), 3 years
+- **Hall:** Bijoy 24 Hall
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** How do you track daily cash versus online income today?  
-   **A:** We count cash and paper receipts manually every evening, which takes half an hour.
-2. **Q:** Does the Sales tab give enough detail?  
-   **A:** Seeing today’s total, order count, cash, and online split immediately saves a lot of time.
-3. **Q:** Why is Gmail OTP verification useful for staff accounts?  
-   **A:** It confirms every staff member’s real email before giving access to orders and pricing.
-4. **Q:** Are two separate APKs better than one combined app?  
-   **A:** Definitely—staff only see Admin tools and students only see ordering, with the same clean layout.
-5. **Q:** What feature should come in the next update?  
-   **A:** Exporting daily and weekly sales reports to CSV or PDF for university audits.
+1. **Q:** What is the biggest problem you face while running the hall dining (including students asking to reserve meals)?  
+   **A:** Every evening we add up receipts and cash by hand and it takes more than half an hour. We still make mistakes.
+2. **Q:** How does it affect your work?  
+   **A:** The manager does not trust the totals and cannot check which staff member handled what.
+3. **Q:** Many students want to reserve paid food and collect it later—what conditions do you expect?  
+   **A:** A daily sales summary with cash and bKash split, plus how many payments and servings each staff member handled.
+4. **Q:** How should payments, receipts and records work?  
+   **A:** Everything should be stored with date so we can look back at last week.
+5. **Q:** What should the system not do, or what concerns do you have?  
+   **A:** The accounts should be accessible to managers only.

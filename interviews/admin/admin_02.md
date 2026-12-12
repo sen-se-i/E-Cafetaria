@@ -1,15 +1,16 @@
-# Admin Interview 02 — Rafiqul Islam
+# Admin Interview 02 — Abdul Karim
 
-- **Role:** Cashier / Desk Attendant (4 years experience)
-- **App Tested:** E-Cafetaria Admin (v1.3)
+- **Role:** Cashier (Serving), 9 years
+- **Hall:** Bijoy 24 Hall
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What is the hardest part of taking cash orders manually?  
-   **A:** Students argue about who paid first, and writing or printing every item takes too long.
-2. **Q:** Will the 6-digit cash code flow work for walk-in cash payers?  
-   **A:** Yes, typing or tapping the 6-digit code to confirm cash is much faster than printing a bill.
-3. **Q:** How do you handle items that run out mid-day?  
-   **A:** With the Menu tab switch, I can mark an item Sold out in one tap so students stop ordering it.
-4. **Q:** Is the Admin app login easy for staff?  
-   **A:** Yes, registering once with our Gmail OTP and password is simple and secure.
-5. **Q:** Any feature you want added next?  
-   **A:** An automatic stock count per item that marks food Sold out when it reaches zero.
+1. **Q:** What is the biggest problem you face while running the hall dining (including students asking to reserve meals)?  
+   **A:** Some students eat and leave without paying, and unpaid cash orders clutter the desk while students also ask to reserve paid food for later pickup.
+2. **Q:** How does it affect your work?  
+   **A:** The cash drawer is short at the end of the day if payment is not confirmed first, and holding unpaid food wastes portions.
+3. **Q:** Many students want to reserve paid food and collect it later—what conditions do you expect?  
+   **A:** I gladly support reserving food once paid, provided unpaid Cash QRs expire after 10 minutes (no timer needed for bKash) and uncollected meals expire after 6 hours with 50% kept.
+4. **Q:** How should payments, receipts and records work?  
+   **A:** For cash, I scan the student’s payment QR within 10 minutes to confirm payment and lock in their 6-hour reservation.
+5. **Q:** What should the system not do, or what concerns do you have?  
+   **A:** I only want to take money and serve food—no menu or report screens.

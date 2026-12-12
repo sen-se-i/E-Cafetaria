@@ -1,16 +1,17 @@
-# User Interview 03 — Mahmudul Hasan
+# User Interview 03 — Mahmudul Karim
 
-- **Profile:** BBA, 4th Year
-- **Preferred Payment:** Online payment
-- **App Tested:** E-Cafetaria Student (v1.3)
+- **Profile:** SWE, 3rd Year
+- **Hall:** Syed Mujtaba Ali Hall
+- **Preferred Payment:** bKash
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What is your biggest pain point in the current manual canteen?  
-   **A:** Waiting in two separate lines—first to pay at the desk and again at the food counter—wastes break time.
-2. **Q:** How does the E-Cafetaria Student app help you?  
-   **A:** Getting a one-time QR right after paying is super convenient.
-3. **Q:** How was the Gmail OTP registration and login flow?  
-   **A:** Simple and fast—entering Name, Email, the 6-digit OTP, and Password worked cleanly without extra screens.
-4. **Q:** What do you think of the one-time QR and 6-digit cash code?  
-   **A:** Both options are practical: cash stays available at the desk, and single-use QR stops screenshot misuse.
-5. **Q:** What one feature would you add next?  
-   **A:** Show a push alert or vibration when my order turns READY.
+1. **Q:** What is the biggest problem you face at your hall dining today?  
+   **A:** On special days, like biryani day, other halls cook it and we only hear by rumour. To check, I must walk to the other hall or ask a friend there to look.
+2. **Q:** How does that affect you in practice?  
+   **A:** Last week I walked 15 minutes to Shah Paran Hall and the special was already finished.
+3. **Q:** What would you expect a Hall Dining app to do about it?  
+   **A:** I want to see what other halls cooked today without leaving my room.
+4. **Q:** How should payment and receipts work for you?  
+   **A:** I should be able to order from that hall directly and pay by bKash.
+5. **Q:** Anything else you wish for?  
+   **A:** A simple hall filter, not a complicated screen.

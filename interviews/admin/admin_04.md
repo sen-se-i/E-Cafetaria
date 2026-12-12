@@ -1,15 +1,16 @@
-# Admin Interview 04 — Sohel Mia
+# Admin Interview 04 — Rina Begum
 
-- **Role:** Food Counter Staff (3 years experience)
-- **App Tested:** E-Cafetaria Admin (v1.3)
+- **Role:** Dining Server (Serving), 5 years
+- **Hall:** Bijoy 24 Hall
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What problem happens most during food handover?  
-   **A:** Students lose paper tokens or show old screenshots claiming they have not collected yet.
-2. **Q:** How does the Scan QR button solve this?  
-   **A:** Scanning once marks the order Delivered, and a second scan immediately shows Rejected.
-3. **Q:** What if a student has not paid cash yet?  
-   **A:** The app blocks QR generation until the cashier confirms payment, so unpaid food cannot leave.
-4. **Q:** Is the counter screen easy to read under rush?  
-   **A:** Yes, big token numbers and green Ready cards are easy to spot fast.
-5. **Q:** What additional feature would help at the counter?  
-   **A:** A quick search or filter by token number when dozens of orders are ready together.
+1. **Q:** What is the biggest problem you face while running the hall dining (including students asking to reserve meals)?  
+   **A:** Students pass the same token to friends, and I cannot tell who really paid.
+2. **Q:** How does it affect your work?  
+   **A:** The same food is given out twice for one payment.
+3. **Q:** Many students want to reserve paid food and collect it later—what conditions do you expect?  
+   **A:** Every receipt must be valid only once, and when I scan it I should see the order and student name.
+4. **Q:** How should payments, receipts and records work?  
+   **A:** Scanning must be fast and the camera should stay open for the next student; if the QR fails, I can type a code.
+5. **Q:** What should the system not do, or what concerns do you have?  
+   **A:** It should work in a crowd without delays.

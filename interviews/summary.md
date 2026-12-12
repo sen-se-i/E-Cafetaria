@@ -1,22 +1,39 @@
-# Stakeholder Interview Summary (30 Interviews)
+# Stakeholder Interview Summary — SUST Hall Dining System
 
-- **Total Interviews:** 30 (**5 Admin/Staff** in `admin/` + **25 Students** in `users/`)
-- **System Evaluated:** E-Cafetaria v1.3 (Dual Student & Admin Android APKs + Local Node.js/SQLite + Gmail OTP)
+- **Total interviews:** 31 — 25 students (`users/`) and 6 hall staff (`admin/`: 3 Serving, 3 Administrative).
+- **Coverage:** students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Ali, Ayesha Siddiqa, Begum Sirajunnesa Chowdhury, Fatimah Tuz Zahra). All 6 staff interviews are from **Bijoy 24 Hall** (3 Serving, 3 Administrative).
+- **Method:** each person describes a *different* main problem. See [traceability.md](traceability.md) for the full chain Interview → Problem → User Story → Requirement → Implementation.
 
-## Key Alignment Findings
-1. **Separate Student & Admin APKs:** 5/5 staff and 25/25 students preferred dedicated role-specific apps without a front role-picker screen.
-2. **Dual Payment Support (Online + Cash 6-Digit Code):** Retaining cash confirmation alongside instant online payment ensures zero exclusion for students without mobile wallets.
-3. **Single-Use QR Anti-Sharing:** Counter staff and students strongly validated atomic QR redemption (`410 Already used` on re-scan) to stop screenshot sharing.
-4. **Gmail OTP Registration:** Verified email OTP registration prevents spam/fake accounts while keeping onboarding under a minute.
-5. **Local PC Server:** Fast response on canteen Wi-Fi with zero cloud cost during pilot operation.
+## Vision (problem statement)
 
-## Top Candidate Features Requested for Next Release (v1.4+)
-| Priority | Requested Feature | Raised By |
-| :---: | :--- | :--- |
-| **1** | **Admin Registration Secret PIN / Invite Code** | Canteen Manager (admin_01) |
-| **2** | **Menu Category Filter Chips & Search Bar** | Students (user_01, user_05, user_20) |
-| **3** | **Cancel Unpaid Cash Order + Auto-Expiry** | Students (user_02, user_16) |
-| **4** | **Auto Stock Counter (Auto Sold-Out at 0)** | Cashier & Students (admin_02, user_14) |
-| **5** | **Sound / Push Alert on Order READY & New Queue Item** | Cook & Students (admin_03, user_03, user_15) |
-| **6** | **Date-Wise Sales History & CSV Export** | Supervisor (admin_05) |
-| **7** | **Live bKash / Nagad Gateway Integration** | Students (user_07) |
+Previously students came to the dining hall, saw the food, paid and took it. This gave rise to problems: students arrive and the food they want is gone, some leave without paying, nobody knows prices or what other halls cooked, and at the end of the day staff cannot say how much was sold or wasted. The new system keeps the login, payment and app structure of the E-Cafetaria and adds halls, admin categories, bKash/cash QR payment, receipt QR, history and day-end accounting.
+
+## Problems → status
+
+| # | Problem | Solved by |
+|---|---|---|
+| P-01 | No live menu / availability | Hall menu with sold-out toggle |
+| P-02 | Unknown prices / total | Prices + running total |
+| P-03 / P-04 | Cannot see or order from other halls | Hall filter; order from any hall |
+| P-05 | Leaving without paying | Pay first; cashier scan confirms |
+| P-06 / P-07 | No proof, lost paper token | Digital receipt, kept in history |
+| P-08 | Shared / reused receipt | Single-use receipt QR |
+| P-09 / P-10 | Queues, no change | bKash from phone |
+| P-11 | No spending / meal record | Student history |
+| P-12 | Held unpaid cash orders | 10-minute payment window (Cash QR only) |
+| P-21 | Meal reservation & late/unclaimed cancellation fairness | 6h paid reservation (50% refund if unclaimed > 6h); free cancel ≤ 15m, 25% fee > 15m |
+| P-13 / P-14 | Messy menu, language | Categories, Bangla names |
+| P-15 | Fake accounts | Email OTP |
+| P-16 | Slow scanning | Continuous scan + backup code |
+| P-17 / P-18 | No sales and waste accounting | Day close + admin history |
+| P-19 | Hall data separation | Hall-scoped admin |
+| P-20 | Role separation | Serving vs Administrative |
+
+## Deferred (not solved in this version)
+
+| ID | Problem | Raised by |
+|---|---|---|
+| D-01 | Food quality feedback | user_21 |
+| D-02 | Monthly meal plan | user_22 |
+| D-03 | Real bKash merchant API gateway | user_23 |
+| D-04 | Admin approval / hall invite PIN | admin_03 |

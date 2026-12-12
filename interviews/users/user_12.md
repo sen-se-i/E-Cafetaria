@@ -1,16 +1,17 @@
-# User Interview 12 — Nafis Chowdhury
+# User Interview 12 — Jannatul Ferdous
 
-- **Profile:** CSE, 1st Year
-- **Preferred Payment:** Cash at desk
-- **App Tested:** E-Cafetaria Student (v1.3)
+- **Profile:** Biochemistry, 2nd Year
+- **Hall:** Fatimah Tuz Zahra Hall
+- **Preferred Payment:** Cash
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What is your biggest pain point in the current manual canteen?  
-   **A:** Waiting in two separate lines—first to pay at the desk and again at the food counter—wastes break time.
-2. **Q:** How does the E-Cafetaria Student app help you?  
-   **A:** Registering with my university Gmail and 6-digit OTP was smooth.
-3. **Q:** How was the Gmail OTP registration and login flow?  
-   **A:** Simple and fast—entering Name, Email, the 6-digit OTP, and Password worked cleanly without extra screens.
-4. **Q:** What do you think of the one-time QR and 6-digit cash code?  
-   **A:** Both options are practical: cash stays available at the desk, and single-use QR stops screenshot misuse.
-5. **Q:** What one feature would you add next?  
-   **A:** Add an auto-refresh timer indicator on the Orders tab.
+1. **Q:** What is the biggest problem you face at your hall dining today?  
+   **A:** Some students want their meals held after ordering, while unpaid cash holds cause food to sit and go to waste.
+2. **Q:** How does that affect you in practice?  
+   **A:** Real customers are told the item is finished while unpaid plates sit idle, yet paid students genuinely want to reserve meals until they finish lab.
+3. **Q:** What would you expect a Hall Dining app to do about it?  
+   **A:** Only Cash orders should require paying within 10 minutes; once paid, the food should stay booked for the student for a fixed window.
+4. **Q:** How should payment and receipts work for you?  
+   **A:** I accept paying cash within 10 minutes at the desk, and if someone cancels after paying, partial refund rules seem fair.
+5. **Q:** Anything else you wish for?  
+   **A:** Show both the cash payment deadline and the 6-hour pickup window clearly.

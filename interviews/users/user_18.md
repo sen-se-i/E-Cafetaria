@@ -1,16 +1,17 @@
-# User Interview 18 — Zayed Hossain
+# User Interview 18 — Tahmina Akter
 
-- **Profile:** Textile, 4th Year
-- **Preferred Payment:** Both online & cash
-- **App Tested:** E-Cafetaria Student (v1.3)
+- **Profile:** Zoology, 4th Year
+- **Hall:** Fatimah Tuz Zahra Hall
+- **Preferred Payment:** Cash
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What is your biggest pain point in the current manual canteen?  
-   **A:** Waiting in two separate lines—first to pay at the desk and again at the food counter—wastes break time.
-2. **Q:** How does the E-Cafetaria Student app help you?  
-   **A:** Token numbers keep the pickup line fair for everyone.
-3. **Q:** How was the Gmail OTP registration and login flow?  
-   **A:** Simple and fast—entering Name, Email, the 6-digit OTP, and Password worked cleanly without extra screens.
-4. **Q:** What do you think of the one-time QR and 6-digit cash code?  
-   **A:** Both options are practical: cash stays available at the desk, and single-use QR stops screenshot misuse.
-5. **Q:** What one feature would you add next?  
-   **A:** Add a cart clear button when editing multiple items.
+1. **Q:** What is the biggest problem you face at your hall dining today?  
+   **A:** I often study with friends from other halls and eat at their hall, but then I must find a cashier who accepts me and waits for a token, which is awkward.
+2. **Q:** How does that affect you in practice?  
+   **A:** We skip eating together.
+3. **Q:** What would you expect a Hall Dining app to do about it?  
+   **A:** Let me order from any hall under my own account, not only my own hall.
+4. **Q:** How should payment and receipts work for you?  
+   **A:** Pay cash or bKash, with a receipt tied to that hall.
+5. **Q:** Anything else you wish for?  
+   **A:** The receipt should show which hall I ordered from.

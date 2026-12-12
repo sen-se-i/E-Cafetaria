@@ -34,12 +34,12 @@ android {
         create("student") {
             dimension = "app"
             applicationIdSuffix = ".student"
-            manifestPlaceholders["appName"] = "E-Cafetaria"
+            manifestPlaceholders["appName"] = "SUST Hall Dining"
         }
         create("admin") {
             dimension = "app"
             applicationIdSuffix = ".admin"
-            manifestPlaceholders["appName"] = "E-Cafetaria Admin"
+            manifestPlaceholders["appName"] = "SUST Hall Dining Admin"
         }
     }
 

@@ -1,16 +1,17 @@
-# User Interview 11 — Sumaiya Tabassum
+# User Interview 11 — Sumaiya Akter
 
-- **Profile:** Economics, 2nd Year
-- **Preferred Payment:** Online payment
-- **App Tested:** E-Cafetaria Student (v1.3)
+- **Profile:** Sociology, 3rd Year
+- **Hall:** Begum Sirajunnesa Chowdhury Hall
+- **Preferred Payment:** bKash
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What is your biggest pain point in the current manual canteen?  
-   **A:** Waiting in two separate lines—first to pay at the desk and again at the food counter—wastes break time.
-2. **Q:** How does the E-Cafetaria Student app help you?  
-   **A:** I love that the QR disappears from my screen once it is scanned.
-3. **Q:** How was the Gmail OTP registration and login flow?  
-   **A:** Simple and fast—entering Name, Email, the 6-digit OTP, and Password worked cleanly without extra screens.
-4. **Q:** What do you think of the one-time QR and 6-digit cash code?  
-   **A:** Both options are practical: cash stays available at the desk, and single-use QR stops screenshot misuse.
-5. **Q:** What one feature would you add next?  
-   **A:** Show a full order history tab for past weeks.
+1. **Q:** What is the biggest problem you face at your hall dining today?  
+   **A:** I cannot remember how much I spent on dining this month, and I am on a tight budget.
+2. **Q:** How does that affect you in practice?  
+   **A:** I run out of money before the month ends and do not know why.
+3. **Q:** What would you expect a Hall Dining app to do about it?  
+   **A:** A list of every meal I paid for, with the date and amount.
+4. **Q:** How should payment and receipts work for you?  
+   **A:** History should be saved even after I log out and back in.
+5. **Q:** Anything else you wish for?  
+   **A:** Maybe a monthly total later.

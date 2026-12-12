@@ -1,16 +1,17 @@
-# User Interview 20 — Imran Hossain
+# User Interview 20 — Nayeem Uddin
 
-- **Profile:** Software Eng, 2nd Year
-- **Preferred Payment:** Online payment
-- **App Tested:** E-Cafetaria Student (v1.3)
+- **Profile:** EEE, 3rd Year
+- **Hall:** Bijoy 24 Hall
+- **Preferred Payment:** bKash
+- **Interview Stage:** Discovery for the SUST Hall Dining System
 
-1. **Q:** What is your biggest pain point in the current manual canteen?  
-   **A:** Waiting in two separate lines—first to pay at the desk and again at the food counter—wastes break time.
-2. **Q:** How does the E-Cafetaria Student app help you?  
-   **A:** Local server response is fast and works reliably on canteen Wi-Fi.
-3. **Q:** How was the Gmail OTP registration and login flow?  
-   **A:** Simple and fast—entering Name, Email, the 6-digit OTP, and Password worked cleanly without extra screens.
-4. **Q:** What do you think of the one-time QR and 6-digit cash code?  
-   **A:** Both options are practical: cash stays available at the desk, and single-use QR stops screenshot misuse.
-5. **Q:** What one feature would you add next?  
-   **A:** Add a quick search box for long menus.
+1. **Q:** What is the biggest problem you face at your hall dining today?  
+   **A:** I do not like carrying cash around the campus. I prefer paying by bKash but the dining accepts only cash.
+2. **Q:** How does that affect you in practice?  
+   **A:** I borrow cash from friends and forget to return it.
+3. **Q:** What would you expect a Hall Dining app to do about it?  
+   **A:** bKash payment inside the app at checkout.
+4. **Q:** How should payment and receipts work for you?  
+   **A:** A single tap to pay, and I get a receipt right away.
+5. **Q:** Anything else you wish for?  
+   **A:** Cash for those who want it.

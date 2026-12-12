@@ -7,6 +7,8 @@ class Api {
   static String? token;
   static Map<String, dynamic>? user;
 
+  static bool get isAdministrative => user?['admin_type'] == 'administrative';
+
   static Future<void> loadServer() async {
     final p = await SharedPreferences.getInstance();
     baseUrl = p.getString('server') ?? baseUrl;
@@ -40,10 +42,16 @@ class Api {
   static Future<Map<String, dynamic>> sendOtp(String email, String role) async =>
       Map<String, dynamic>.from(await call('POST', '/auth/send-otp', {'email': email, 'role': role}));
 
-  static Future<void> login(String email, String pw, String role, {String? name, String? otp}) async {
+  static Future<List> halls() async => await call('GET', '/halls');
+
+  static Future<void> login(String email, String pw, String role,
+      {String? name, String? otp, int? hallId, String? adminType}) async {
     final d = name == null
         ? await call('POST', '/auth/login', {'email': email, 'password': pw, 'role': role})
-        : await call('POST', '/auth/register', {'email': email, 'password': pw, 'name': name, 'otp': otp, 'role': role});
+        : await call('POST', '/auth/register', {
+            'email': email, 'password': pw, 'name': name, 'otp': otp, 'role': role,
+            'hall_id': hallId, 'admin_type': ?adminType,
+          });
     token = d['token'];
     user = d['user'];
   }
