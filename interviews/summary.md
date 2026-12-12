@@ -6,7 +6,7 @@
 
 ## Vision (problem statement)
 
-Previously students came to the dining hall, saw the food, paid and took it. This gave rise to problems: students arrive and the food they want is gone, some leave without paying, nobody knows prices or what other halls cooked, and at the end of the day staff cannot say how much was sold or wasted. The new system keeps the login, payment and app structure of the E-Cafetaria and adds halls, admin categories, bKash/cash QR payment, receipt QR, history and day-end accounting.
+Previously students came to the dining hall, saw the food, paid and took it. This gave rise to problems: students arrive and the food they want is gone, some leave without paying, nobody knows prices or what other halls cooked, busy students want paid meals reserved, and at the end of the day staff cannot say how much was sold or wasted. The new system keeps the login, payment and app structure of the E-Cafetaria and adds 6 halls, Serving vs. Administrative admin categories, bKash/Cash QR payment (10-minute timer on Cash only), 6-hour meal reservation with tiered cancellation/refund rules, single-use receipt QR, history and day-end accounting.
 
 ## Problems → status
 
@@ -21,13 +21,13 @@ Previously students came to the dining hall, saw the food, paid and took it. Thi
 | P-09 / P-10 | Queues, no change | bKash from phone |
 | P-11 | No spending / meal record | Student history |
 | P-12 | Held unpaid cash orders | 10-minute payment window (Cash QR only) |
-| P-21 | Meal reservation & late/unclaimed cancellation fairness | 6h paid reservation (50% refund if unclaimed > 6h); free cancel ≤ 15m, 25% fee > 15m |
 | P-13 / P-14 | Messy menu, language | Categories, Bangla names |
 | P-15 | Fake accounts | Email OTP |
 | P-16 | Slow scanning | Continuous scan + backup code |
 | P-17 / P-18 | No sales and waste accounting | Day close + admin history |
 | P-19 | Hall data separation | Hall-scoped admin |
 | P-20 | Role separation | Serving vs Administrative |
+| P-21 | Meal reservation & late/unclaimed cancellation fairness | 6h paid reservation (50% refund if unclaimed > 6h); free cancel ≤ 15m, 25% fee > 15m |
 
 ## Deferred (not solved in this version)
 

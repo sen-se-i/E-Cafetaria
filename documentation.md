@@ -1,92 +1,87 @@
-# SUST Hall Dining System — System & Technical Documentation
+# SUST Hall Dining System — System & Stakeholder Documentation
 
-> Evolved from the E-Cafetaria project. Login (email + OTP), payment idea, single-use QR and the two-app structure (Student + Admin) are kept. Halls, admin categories, bKash/cash QR payments, history and day-end accounting are new.
+| Field | Details |
+| :--- | :--- |
+| **System Name** | SUST Hall Dining System |
+| **Document Type** | System Rationale, Feature Specification & Viva Question Bank |
+| **Target Users** | University Hall Students & Hall Dining Staff (Serving & Administrative) |
+| **Platforms** | Two Android Applications (`SUST Hall Dining` & `SUST Hall Dining Admin`) + Local Node.js/SQLite Server |
+| **Halls Supported** | Shah Paran Hall, Bijoy 24 Hall, Syed Mujtaba Ali Hall, Ayesha Siddiqa Hall, Begum Sirajunnesa Chowdhury Hall, Fatimah Tuz Zahra Hall |
 
-## 1. Vision / Problem
+---
 
-Previously a student came to the hall dining, saw the food, paid and took it. Problems: students arrive and the food they want is gone; some leave without paying; nobody knows prices or what the other five halls cooked; at day end nobody knows how much was cooked, sold and wasted. See `interviews/` (31 interviews) and `interviews/traceability.md` (Interview → Problem → User Story → Requirement → Implementation).
+## 1. System Overview & Core Problem
 
-Halls: Shah Paran Hall · Bijoy 24 Hall (Male) · Syed Mujtaba Ali Hall (Male) · Ayesha Siddiqa Hall (Female) · Begum Sirajunnesa Chowdhury Hall (Female) · Fatimah Tuz Zahra Hall (Female).
+Previously, hall dining operated manually: students walked to a hall without knowing what was cooked or still available, checked unclear prices, stood in a billing line, paid cash, carried paper tokens to a second serving line, and sometimes lost tokens or left without paying. At the end of the day, hall staff had no accurate record of total sales, cash vs. mobile payments, or how much food was cooked versus sold and wasted.
 
-## 2. Applications
+**SUST Hall Dining System** replaces this manual process with a dual-app mobile workflow tailored to 6 residential halls, supporting both **bKash** and **Cash**, meal reservation with fair cancellation/refund rules, single-use QR verification, and day-end waste accounting.
 
-| App | Users | Purpose |
-|---|---|---|
-| **SUST Hall Dining** (Student) | Students | Choose hall, order, pay (bKash / cash QR), receipt QR, history |
-| **SUST Hall Dining Admin** | Hall staff | Serving: scan payment & receipt QR. Administrative: also menu, day closing, history |
+---
 
-### Student flow
-1. Register (email OTP, name, **home hall**) or log in.
-2. Hall chips at the top of the Menu: any of the 6 halls can be chosen and ordered from.
-3. Checkout → **Pay with bKash** (paid at once, receipt created) or **Pay Cash** (payment QR shown with a **10-minute** countdown).
-4. Cash: the student gives the money to a cashier; any admin of that hall scans the payment QR → paid → receipt created. If nobody scans within 10 minutes the order is cancelled.
-5. **Receipt** = single-use QR + 6-digit backup code. It stays available (also from History, even after closing the app) until the serving staff scans it. After that it is not shown again; History keeps the record.
-6. **History**: hall, items, total, method, order time, payment time, status.
+## 2. Features, Design Rationale & Who Benefits
 
-### Admin flow
-| Function | Serving | Administrative |
-|---|---|---|
-| Today's orders (view) | ✅ | ✅ |
-| Scan: confirm cash payment / serve receipt (continuous scanner + typed code fallback) | ✅ | ✅ |
-| Menu, prices, sold-out | ❌ | ✅ |
-| Day closing (cooked → sold → wasted) | ❌ | ✅ |
-| History (date-wise sales, cash/bKash, cooked/sold/wasted, staff activity) | ❌ | ✅ |
+| System / Feature | What It Does | Why It Was Implemented | Who Benefits |
+| :--- | :--- | :--- | :--- |
+| **Two Separate Apps (`Student` & `Admin`)** | Students install `SUST Hall Dining`; staff install `SUST Hall Dining Admin`. No front role-picker screen. | Eliminates accidental navigation into wrong screens, keeps the UI minimal, and prevents students from seeing admin tools. | **Students & Hall Staff** (faster, clutter-free daily use) |
+| **6-Hall Selection & Filtering** | Students can browse menus and order from any of the 6 halls; Admins are strictly scoped to their own hall. | Students often want to check what other halls cooked or eat with friends in another hall, while hall staff must never accidentally view or alter another hall's prices or orders. | **Students** (cross-hall visibility) & **Hall Admins** (data isolation) |
+| **Serving vs. Administrative Admin Categories** | During registration, staff choose `Serving` (QR payment confirmation + food serving only) or `Administrative` (also Menu, Day Close, History). | Prevents busy counter/serving staff from accidentally changing food prices or accessing financial reports during rush hours. | **Serving Staff** (simple 1-screen focus) & **Managers** (accountability) |
+| **Live Categorized Menu in Bangla + Sold-Out Toggle** | Displays items grouped by category (`দুপুরের খাবার`, `নাস্তা`, `পানীয়`) with exact Taka prices and live `Sold out` state. | Solves unclear pricing, spelling confusion for first-year students, and wasted trips when meals run out. | **Students** (no wasted trips) & **Cashiers** (fewer price questions) |
+| **Gmail OTP Account Registration** | Requires a 6-digit OTP sent to the user's real email before creating a Student or Admin account. | Stops fake or prank accounts from flooding halls with bogus orders. | **Hall Management** & **Genuine Students** |
+| **Dual Payment: bKash & Cash QR** | Students choose `Pay with bKash` (instant payment, no countdown) or `Pay Cash` (generates a Payment QR valid for **10 minutes** for cashier scan). | Accommodates students without mobile wallet balance while preventing unpaid cash orders from holding food indefinitely for no-shows. | **All Students** (inclusive) & **Cashiers** (fast 1-scan cash confirmation) |
+| **6-Hour Meal Reservation (`Booked`)** | Once paid, the meal is reserved for **6 hours** with a live countdown in the Receipt screen. | Lets busy students between classes or late studio sessions pay ahead and collect when free without food running out. | **Students** (guaranteed meal) & **Kitchen** (predictable demand) |
+| **Tiered Cancellation & 6h Uncollected Refund** | Free cancel (**100% refund**) within **15 min** of payment; **25% fee (75% refund)** after 15 min; **50% refund (50% kept)** if uncollected after **6 hours**. | Gives students flexibility when schedules change while protecting the hall against late cancellations and unclaimed food waste. | **Students** (fair refunds) & **Hall Budget** (waste protection) |
+| **Single-Use Receipt QR + 6-Digit Backup Code** | Paid orders show a Receipt QR (accessible from History even if the app closes) plus a 6-digit backup code; permanently invalidated on 1st serving scan. | Prevents receipt screenshot sharing or double collection, while the 6-digit code keeps lines moving if a camera/QR fails. | **Serving Staff** (no double serving) & **Students** (never lose proof) |
+| **Continuous QR Scanner** | Camera stays open after each scan showing green confirmation (student name + items) or red rejection. | Avoids extra taps during peak lunch hours so counter queues move in 1–2 seconds per student. | **Serving Staff** & **Waiting Students** |
+| **Student Order History** | Records hall name, items, total, payment method, order time, payment time, status, and any refund/fee. | Helps students track monthly dining spending and show verified meal records for hall dues or scholarships. | **Students** |
+| **Day Close & Date-Wise Admin History** | Administrative staff enter total `Cooked` per item at day end; system computes `Sold` and `Wasted = Cooked - Sold`, plus Cash/bKash/Fee totals and per-staff scan counts. | Replaces 30+ minutes of manual evening tallying and gives managers accurate data to reduce next-day food waste. | **Hall Managers & Supervisors** |
+| **Local PC Server over Hall Wi-Fi** | Runs on a hall PC with local SQLite storage (`dining.db`). | Works reliably indoors where mobile data is weak and avoids ongoing cloud hosting costs. | **Hall Operations** |
 
-An admin chooses **hall** and **category** at registration and only sees that hall's data (enforced by the server).
+---
 
-**Day closing:** the cooked amount cannot be known in advance, so at the end of the day the administrative admin enters the total cooked per item. The system counts sold items from paid orders; **wasted = cooked − sold**. Cooked < sold is rejected.
+## 3. Teacher / Viva Question Bank
+*(Non-technical questions focused on system thinking, design decisions, user cases, real-world scenarios, and security.)*
 
-## 3. Receipt QR design decision (waiting time analysis)
+### A. System Purpose & Architecture Decisions
+1. Why did you decide to build two separate mobile applications for Students and Admins instead of one single app with a role-selection screen?
+2. Why was a local server hosted on a hall computer chosen over a cloud-hosted server? What trade-offs does this introduce if a student wants to order from outside the campus Wi-Fi?
+3. Why did you include six separate residential halls under one shared backend instead of building six independent systems?
+4. Why does the system store food names in Bangla while keeping navigation and action labels in English?
+5. Why is the "Day Close" feature designed so managers enter the cooked quantity at the *end* of the day rather than at the start of the morning?
+6. Which real-world problems raised during your user interviews did you deliberately leave out of this version, and why?
 
-Scanning takes about 1–2 seconds, far less than serving food. The real delays are re-opening the scanner after each scan, bad network, and phones. Mitigations: continuous scanner (never closes between students), 6-digit backup code, full-screen QR, atomic server-side single-use redeem, hall-bound receipts (wrong hall → rejected), and the student name/items shown to the scanner. Rotating QR and offline scanning were rejected (complexity / double-use risk).
+### B. Design & User Experience (UX)
+7. Why are menu items grouped into categories with a live `Sold out` label instead of hiding finished items completely from the list?
+8. Why does the student's receipt remain accessible from the History tab even after closing and reopening the app?
+9. Why did you include a 6-digit backup code alongside the QR code on the receipt screen?
+10. Why does the Admin scanner stay open continuously after each scan instead of closing back to the home screen?
+11. How does the interface prevent a student from accidentally ordering items from two different halls in a single cart?
+12. Why did you choose a minimal layout with only essential tabs rather than adding dashboards, charts, or extra settings on every screen?
 
-## 4. Architecture
+### C. User Cases & Role Separation
+13. Why are Admin accounts split into **Serving** and **Administrative** categories, and what could go wrong if both had the same permissions?
+14. Why are students allowed to browse and order from *any* of the six halls, whereas an Admin can only view and manage *their own* hall?
+15. How does the system ensure accountability when multiple Serving staff members confirm cash payments and hand out meals during the same shift?
+16. What information does a student's Order History preserve, and why are timestamps for *both* ordering and payment stored separately?
+17. How does the Day Close report help a Hall Manager plan the next day's cooking quantities?
 
-- Server: Node.js 22+ (built-in `node:sqlite`) + nodemailer; one shared server for all halls (`server/server.js`, DB file `server/dining.db`).
-- Apps: Flutter (flavors `student` and `admin`), packages `http`, `qr_flutter`, `mobile_scanner`, `shared_preferences`.
-- Code layout: `app/lib/main.dart`, `common.dart`, `api.dart`, `pages/login_page.dart`, `pages/student/*` (menu, checkout, receipt, history), `pages/admin/*` (orders, scan, menu, day close, history).
+### D. Real-World User Scenarios & Edge Cases
+18. What happens if a student places a Cash order and then forgets to go to the cashier desk, or changes their mind before paying?
+19. Why does the 10-minute payment time limit apply **only** to Cash QR orders and not to bKash orders?
+20. A student pays for lunch at 12:00 PM so their meal is reserved, but gets stuck in a lab and arrives at 4:30 PM. How does the system handle this?
+21. What happens if the same student arrives at 6:30 PM (after 6 hours) to collect their paid meal? Why is 50% refunded instead of 0% or 100%?
+22. Why is order cancellation free within the first 15 minutes after payment, while cancelling after 15 minutes deducts 25%?
+23. What happens if a student's phone battery dies right after paying by bKash or Cash at the desk? How can they still claim their food?
+24. How does the system handle a scenario where a hall runs out of an item *while* an unpaid cash student is still walking toward the cashier?
+25. What happens if a cashier tries to enter a cooked quantity at Day Close that is lower than the number of plates already sold? Why should the system block that?
+26. How does the system handle a student who wants to eat at a friend's hall without having to register a second account?
+27. Since the current bKash option simulates instant payment without a live merchant gateway, what real-world scenario could fail if deployed as-is without integrating a real gateway?
 
-## 5. Database
-
-```text
-halls(id, name, gender_type)
-users(id, email, name, role, salt, hash, hall_id, admin_type)      -- admin_type: serving | administrative
-menu(id, hall_id, name, category, price, available)
-orders(id, user_id, hall_id, day, token_no, code, items, total, method, status, secret, expires_at,
-       created_at, paid_at, served_at, confirmed_by, served_by)    -- status: pending_payment | paid | served | expired
-day_close(hall_id, day, menu_id, item_name, cooked, sold, wasted, closed_by)
-sessions, otps
-```
-
-## 6. REST API
-
-| Method | Path | Who | Notes |
-|---|---|---|---|
-| GET | `/halls` | public | 6 halls |
-| POST | `/auth/send-otp`, `/auth/register`, `/auth/login` | public | register needs `hall_id` (+ `admin_type` for admins) |
-| GET | `/menu?hall=ID` | student/admin | admin always gets own hall |
-| POST/PUT/DELETE | `/menu`, `/menu/:id` | administrative | own hall only |
-| POST | `/orders` | student | `{hall_id, method: bkash\|cash, items}`; bKash is paid at once |
-| GET | `/orders/mine` | student | history; includes `receipt_qr`/`pay_qr` while valid |
-| POST | `/admin/scan` | admin | `{qr}` (payment or receipt) or `{code}` (6-digit, serve) |
-| GET | `/admin/orders` | admin | today's orders of own hall |
-| GET/POST | `/admin/dayclose` | administrative | cooked / sold / wasted |
-| GET | `/admin/history?days=N` | administrative | date-wise history |
-
-## 7. Run & build
-
-```powershell
-cd server; npm install; node server.js          # start server (port 3000)
-node test.js                                    # API flow tests (25 checks)
-cd ..\app
-flutter build apk --release --flavor student --dart-define=APP_ROLE=student
-flutter build apk --release --flavor admin   --dart-define=APP_ROLE=admin
-```
-
-Gmail OTP: copy `server/.env.example` to `server/.env`. Without it, OTP codes are printed in the server console.
-
-Demo accounts (seeded, Shah Paran Hall): `admin@dining.com / admin123` (administrative), `serving@dining.com / serve123` (serving), `student@dining.com / 1234`.
-
-## 8. Not included (deferred)
-
-Food quality feedback · monthly meal plan · refunds and a real bKash merchant gateway (bKash step currently confirms payment inside the app; replace the bKash branch in `POST /orders`) · admin approval / hall invite PIN (admin registration is open for now).
+### E. Security, Fraud Prevention & Integrity
+28. How does the system prevent a student from taking a screenshot of their paid QR receipt and sending it to a friend so both can collect food?
+29. What stops a student from eating first and walking away without paying under the new workflow?
+30. What prevents a student from showing an *unpaid* Cash Payment QR at the food serving counter instead of the cashier desk?
+31. What prevents an Admin from Hall A from scanning or confirming a student's order that was placed for Hall B?
+32. How does the system stop outsiders or pranksters from creating dozens of fake student accounts to flood a hall with orders?
+33. Currently, any user with the Admin app and a valid email OTP can register as an Admin of a hall. What security risk does this create, and how would you fix it in the next version?
+34. Why should a cancelled, expired, or already-served order's QR code immediately stop working on the server rather than relying only on hiding it in the phone app?
+35. What happens if a Serving staff member tries to open menu-editing or daily sales history screens? How is that restriction enforced?

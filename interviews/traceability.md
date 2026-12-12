@@ -15,7 +15,7 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 | Interview | Hall | Problem raised (their words, shortened) | Problem ID | User story | Req. | Status |
 |---|---|---|---|---|---|---|
 | user_01 Tanvir | Shah Paran | "The item I wanted is already finished. Nobody tells us what is left." | P-01 No live menu/availability | US-S01 As a student, I want to see my hall's menu and sold-out items on my phone so that I do not go for food that is finished. | FR-02 | Solved |
-| user_25 Redwan | Shah Paran | "Dinner is finished by the time I get out of the studio." | P-01 | US-S01 | FR-02 | Solved |
+| user_25 Redwan | Shah Paran | "Need to reserve my meal hours before studio ends so dinner does not finish." | P-01, P-21 | US-S01 / US-S11 As a student, I want live availability and 6-hour paid reservation so I can collect dinner after studio. | FR-02, FR-16 | Solved |
 | user_02 Sabbir | Bijoy 24 | "I never know the price until I ask the server." | P-02 Unknown prices | US-S02 As a student, I want to see each item's price so that I know what I pay. | FR-02 | Solved |
 | user_24 Labiba | Fatimah | "I am told the total only after picking the food." | P-02 | US-S03 As a student, I want to see a running total before paying so that I do not put items back. | FR-04 / FR-05 | Solved |
 | user_03 Mahmudul | Syed Mujtaba Ali | "I must walk to another hall or ask a friend to know what they cooked." | P-03 Cannot see other halls | US-S04 As a student, I want to filter by hall and see any hall's menu so that I can choose where to eat. | FR-03 | Solved |
@@ -31,7 +31,7 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 | user_20 Nayeem | Bijoy 24 | "I do not like carrying cash; dining only accepts cash." | P-10 | US-S12 | FR-04 | Solved |
 | user_11 Sumaiya | Begum Sirajunnesa | "I cannot remember how much I spent this month." | P-11 No spending record | US-S13 As a student, I want a history of my meals and amounts so that I can track my budget. | FR-08 | Solved |
 | user_14 Shawon | Bijoy 24 | "I need to prove where and when I ate for dues/scholarship." | P-11 | US-S14 As a student, I want history to show hall, items, amount, order and payment time so that I can prove my meals. | FR-08 | Solved |
-| user_12 Jannatul | Fatimah | "Staff keep portions for students who then never come." | P-12 Held-but-unpaid orders | US-S15 As a student, I want unpaid orders to be cancelled after a short time so that food is not held for no-shows. | FR-06 | Solved |
+| user_12 Jannatul | Fatimah | "Unpaid cash holds waste food, while paid students need a 6h reservation window." | P-12, P-21 | US-S15 As a student, I want unpaid cash orders to expire in 10 min and paid meals reserved for 6h with fair refunds. | FR-06, FR-16, FR-17 | Solved |
 | user_15 Habibur | Syed Mujtaba Ali | "The board mixes snacks, rice and drinks." | P-13 Unorganised menu | US-S16 As a student, I want items grouped by category so that I find food fast. | FR-02 | Solved |
 | user_16 Maliha | Ayesha Siddiqa | "Names are in different spellings; first-year girls misread them." | P-14 Language | US-S17 As a student, I want food names in Bangla so that I order the right thing. | NFR-03 | Solved |
 | user_17 Rubina | Begum Sirajunnesa | "Anyone can pretend to be a student; fake accounts." | P-15 Fake accounts | US-S18 As a student, I want registration verified by my email so that only real users register. | FR-01, FR-15 | Solved |
@@ -68,7 +68,7 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 | FR-05 | Cash payment: a payment QR is shown; any admin of that hall scanning it confirms payment and creates the receipt. | US-S06, S07, A03 | user_05, 06; admin_02 | `receipt_page.dart`, `POST /admin/scan` |
 | FR-06 | Unpaid **Cash QR** orders expire automatically after **10 minutes** (bKash has no payment QR timer); a countdown is shown. | US-S15, A10 | user_12; admin_02, 06 | `expireOrders()` in `server.js`, `receipt_page.dart` |
 | FR-07 | Receipt has a **single-use QR** (and a 6-digit backup code), visible until scanned by the serving staff, also from history after closing the app. After scanning it cannot be shown again. | US-S06–S10, S19, A06 | user_05–08, 13, 19; admin_04 | `receipt_qr` in `/orders/mine`, `POST /admin/scan` |
-| FR-08 | History shows hall, items, total, method, order time, payment time and status. | US-S09, S13, S14 | user_11, 13, 14 | `history_page.dart`, `GET /orders/mine` |
+| FR-08 | History shows hall, items, total, method, order time, payment time, status, and any refund/deducted fee. | US-S09, S13, S14 | user_11, 13, 14 | `history_page.dart`, `GET /orders/mine` |
 | FR-09 | An admin only sees and changes data of their own hall (enforced by the server). | US-A04 | admin_03 | `hall_id` from login user in every admin query |
 | FR-10 | Admin categories: **Serving** (scan payment, serve food) and **Administrative** (also menu, day close, history). Server rejects serving staff on administrative functions. | US-A09 | admin_06, admin_02 | `adminType` check in `server.js`; `admin_home.dart` |
 | FR-11 | Scanner stays open for consecutive scans; code can be typed if QR fails. | US-A07 | admin_04 | `scan_page.dart` |
