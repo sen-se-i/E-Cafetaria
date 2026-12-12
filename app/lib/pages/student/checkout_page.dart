@@ -4,7 +4,7 @@ import '../../common.dart';
 import 'receipt_page.dart';
 
 /// Choose bKash or Cash, then place the order.
-/// bKash: pays instantly and reserves food for 6h. Cash: opens a payment QR (valid 10 min) for the cashier to scan.
+/// bKash: pays instantly and reserves food for 3h. Cash: opens a payment QR (valid 10 min) for the cashier to scan.
 class CheckoutPage extends StatefulWidget {
   final int hallId;
   final String hallName;
@@ -67,7 +67,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Cash QR must be paid within 10 minutes.\nPaid food stays reserved for 6 hours (free cancel within 15 min; 25% fee after 15 min; 50% refund if not collected in 6 hours).',
+            'Cash QR must be paid within 10 minutes.\nPaid food stays reserved for 3 hours (free cancel within 15 min; 25% fee after 15 min; 50% refund if not collected in 3 hours).',
             style: TextStyle(color: Colors.black54),
           ),
         ]),

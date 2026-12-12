@@ -10,8 +10,8 @@
 2. **Q:** How does that affect you in practice?  
    **A:** Without reservation, dinner finishes early and I end up ordering expensive food from outside.
 3. **Q:** What would you expect a Hall Dining app to do about it?  
-   **A:** Let me pay by bKash and keep my meal reserved for up to 6 hours so I can collect it whenever my studio ends.
+   **A:** Let me pay by bKash and keep my meal reserved for up to 3 hours so I can collect it whenever my studio ends.
 4. **Q:** How should payment and receipts work for you?  
-   **A:** bKash from the phone with no 10-minute timer, and fair 50% refund if I somehow fail to collect within 6 hours.
+   **A:** bKash from the phone with no 10-minute timer, and fair 50% refund if I somehow fail to collect within 3 hours.
 5. **Q:** Anything else you wish for?  
    **A:** Updated availability.

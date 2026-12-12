@@ -9,7 +9,7 @@
 2. **Q:** How does it affect your work?  
    **A:** If we hold food forever without rules, unclaimed food spoils and hurts our budget; if we refuse reservation, busy students complain.
 3. **Q:** Many students want to reserve paid food and collect it later—what conditions do you expect?  
-   **A:** We are happy to keep paid food reserved, on clear conditions: Cash QR must be paid within 10 minutes, paid meals stay booked for 6 hours (50% refunded and 50% kept if unclaimed after 6 hours), and students can cancel free within 15 minutes or with a 25% deduction after 15 minutes.
+   **A:** We are happy to keep paid food reserved, on clear conditions: Cash QR must be paid within 10 minutes, paid meals stay booked for 3 hours (50% refunded and 50% kept if unclaimed after 3 hours), and students can cancel free within 15 minutes or with a 25% deduction after 15 minutes.
 4. **Q:** How should payments, receipts and records work?  
    **A:** I need a date-wise sales history showing cash, bKash, cancellation/expiry fees and refunds separately, plus day-end cooked vs sold vs wasted.
 5. **Q:** What should the system not do, or what concerns do you have?  

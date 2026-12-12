@@ -22,7 +22,7 @@ if (fs.existsSync(envPath)) {
 const db = new DatabaseSync(process.env.DB_FILE || __dirname + '/dining.db');
 const PORT = process.env.PORT || 3000;
 const PAY_WINDOW_MS = 10 * 60 * 1000;      // cash orders expire after 10 minutes if unpaid
-const PICKUP_WINDOW_MS = 6 * 3600 * 1000;   // paid orders stay reserved for 6 hours
+const PICKUP_WINDOW_MS = 3 * 3600 * 1000;   // paid orders stay reserved for 3 hours
 const FREE_CANCEL_MS = 15 * 60 * 1000;      // free cancel within 15 minutes of payment
 
 db.exec(`
@@ -111,7 +111,7 @@ async function sendOtpMail(toEmail, otp, role) {
   return true;
 }
 
-// Unpaid cash orders past 10 min expire; paid reserved orders uncollected past 6 hours auto-expire with 50% refund.
+// Unpaid cash orders past 10 min expire; paid reserved orders uncollected past 3 hours auto-expire with 50% refund.
 function expireOrders() {
   const ts = Date.now();
   db.prepare("UPDATE orders SET status='expired' WHERE status='pending_payment' AND method='cash' AND expires_at<=?").run(ts);
@@ -245,7 +245,7 @@ route('POST', '/orders', ['student'], ({ body, user }) => {
     VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(user.id, hallId, day, tokenNo, code, JSON.stringify(lines), total, method,
     'pending_payment', crypto.randomBytes(16).toString('hex'), method === 'cash' ? Date.now() + PAY_WINDOW_MS : null, now());
   const o = db.prepare('SELECT * FROM orders WHERE id=?').get(info.lastInsertRowid);
-  if (method === 'bkash') { markPaid(o); } // bKash: pays immediately (no payment QR time limit) and reserves food for 6h
+  if (method === 'bkash') { markPaid(o); } // bKash: pays immediately (no payment QR time limit) and reserves food for 3h
   return pub(db.prepare('SELECT * FROM orders WHERE id=?').get(o.id), true);
 });
 
@@ -260,7 +260,7 @@ route('POST', '/orders/:id/cancel', ['student'], ({ params, user }) => {
   }
   if (o.status !== 'paid') {
     throw new HttpErr(409, o.status === 'pickup_expired'
-      ? 'Pickup window (6h) already expired; 50% refunded'
+      ? 'Pickup window (3h) already expired; 50% refunded'
       : `Cannot cancel order (${o.status})`);
   }
   const paidMs = Date.parse(o.paid_at);
@@ -299,7 +299,7 @@ route('POST', '/admin/scan', ['admin'], ({ body, user }) => {
   }
   // receipt redeem (single use)
   if (o.status === 'served') throw new HttpErr(410, 'Receipt already used');
-  if (o.status === 'pickup_expired') throw new HttpErr(410, '6-hour pickup time expired. 50% refunded');
+  if (o.status === 'pickup_expired') throw new HttpErr(410, '3-hour pickup time expired. 50% refunded');
   if (o.status === 'cancelled') throw new HttpErr(410, 'Order was cancelled');
   if (o.status !== 'paid') throw new HttpErr(402, o.status === 'expired' ? 'Order expired' : 'Not paid');
   const r = db.prepare("UPDATE orders SET status='served',served_at=?,served_by=? WHERE id=? AND status='paid'").run(now(), user.id, o.id);

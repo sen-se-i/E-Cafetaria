@@ -42,7 +42,7 @@ class _AdminHistoryPageState extends State<AdminHistoryPage> {
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Cash ${taka(d['cash'])}  •  bKash ${taka(d['bkash'])}  •  Fees ${taka(d['fees'] ?? 0)}'),
-              Text('Refunded ${taka(d['refunds'] ?? 0)}  •  Cash Expired ${d['expired']}  •  6h Uncollected ${d['pickup_expired'] ?? 0}  •  Cancelled ${d['cancelled'] ?? 0}'),
+              Text('Refunded ${taka(d['refunds'] ?? 0)}  •  Cash Expired ${d['expired']}  •  3h Uncollected ${d['pickup_expired'] ?? 0}  •  Cancelled ${d['cancelled'] ?? 0}'),
               const SizedBox(height: 8),
               if ((d['items'] as List).isEmpty)
                 const Text('Day closing not entered (cooked / wasted unknown)', style: TextStyle(color: Colors.deepOrange))

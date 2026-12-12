@@ -28,9 +28,9 @@ const login = async (email, password, role) => (await call('POST', '/auth/login'
     const menu1 = (await call('GET', '/menu?hall=1', stu)).d, menu2 = (await call('GET', '/menu?hall=2', stu)).d;
     ok(menu1.length > 0 && menu2.length > 0 && menu1[0].hall_id !== menu2[0].hall_id, 'student sees menu per hall');
 
-    // bKash: instantly paid (no cash payment expiry), receipt qr present, reserved for 6h
+    // bKash: instantly paid (no cash payment expiry), receipt qr present, reserved for 3h
     const b = (await call('POST', '/orders', stu, { hall_id: 1, method: 'bkash', items: [{ id: menu1[0].id, qty: 2 }] })).d;
-    ok(b.status === 'paid' && b.receipt_qr && b.code && b.expires_at === null && b.pickup_expires_at > Date.now(), 'bkash order paid instantly with 6h reservation and no payment deadline');
+    ok(b.status === 'paid' && b.receipt_qr && b.code && b.expires_at === null && b.pickup_expires_at > Date.now(), 'bkash order paid instantly with 3h reservation and no payment deadline');
 
     // student can order from another hall (any hall)
     const o2 = (await call('POST', '/orders', stu, { hall_id: 2, method: 'bkash', items: [{ id: menu2[0].id, qty: 1 }] })).d;
@@ -80,12 +80,12 @@ const login = async (email, password, role) => (await call('POST', '/auth/login'
     const rLate = await call('POST', `/orders/${cLate.id}/cancel`, stu);
     ok(rLate.s === 200 && rLate.d.status === 'cancelled' && rLate.d.fee_amount === +(cLate.total * 0.25).toFixed(2) && rLate.d.refund_amount === +(cLate.total * 0.75).toFixed(2), 'cancel > 15m deducts 25% fee (75% refund)');
 
-    // 6-hour pickup expiry -> 50% refunded, 50% deducted, QR rejected
+    // 3-hour pickup expiry -> 50% refunded, 50% deducted, QR rejected
     const pExp = (await call('POST', '/orders', stu, { hall_id: 1, method: 'bkash', items: [{ id: menu1[1].id, qty: 1 }] })).d;
     d2.prepare('UPDATE orders SET pickup_expires_at=? WHERE id=?').run(Date.now() - 1000, pExp.id);
-    ok((await call('POST', '/admin/scan', srvg, { qr: pExp.receipt_qr })).s === 410, '6h expired pickup QR rejected');
+    ok((await call('POST', '/admin/scan', srvg, { qr: pExp.receipt_qr })).s === 410, '3h expired pickup QR rejected');
     const pExpRow = (await call('GET', '/orders/mine', stu)).d.find(o => o.id === pExp.id);
-    ok(pExpRow.status === 'pickup_expired' && pExpRow.refund_amount === +(pExp.total * 0.5).toFixed(2) && pExpRow.fee_amount === +(pExp.total * 0.5).toFixed(2), 'uncollected > 6h refunds 50%');
+    ok(pExpRow.status === 'pickup_expired' && pExpRow.refund_amount === +(pExp.total * 0.5).toFixed(2) && pExpRow.fee_amount === +(pExp.total * 0.5).toFixed(2), 'uncollected > 3h refunds 50%');
     d2.close();
 
     // permissions

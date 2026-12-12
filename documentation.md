@@ -28,8 +28,8 @@ Previously, hall dining operated manually: students walked to a hall without kno
 | **Live Categorized Menu in Bangla + Sold-Out Toggle** | Displays items grouped by category (`দুপুরের খাবার`, `নাস্তা`, `পানীয়`) with exact Taka prices and live `Sold out` state. | Solves unclear pricing, spelling confusion for first-year students, and wasted trips when meals run out. | **Students** (no wasted trips) & **Cashiers** (fewer price questions) |
 | **Gmail OTP Account Registration** | Requires a 6-digit OTP sent to the user's real email before creating a Student or Admin account. | Stops fake or prank accounts from flooding halls with bogus orders. | **Hall Management** & **Genuine Students** |
 | **Dual Payment: bKash & Cash QR** | Students choose `Pay with bKash` (instant payment, no countdown) or `Pay Cash` (generates a Payment QR valid for **10 minutes** for cashier scan). | Accommodates students without mobile wallet balance while preventing unpaid cash orders from holding food indefinitely for no-shows. | **All Students** (inclusive) & **Cashiers** (fast 1-scan cash confirmation) |
-| **6-Hour Meal Reservation (`Booked`)** | Once paid, the meal is reserved for **6 hours** with a live countdown in the Receipt screen. | Lets busy students between classes or late studio sessions pay ahead and collect when free without food running out. | **Students** (guaranteed meal) & **Kitchen** (predictable demand) |
-| **Tiered Cancellation & 6h Uncollected Refund** | Free cancel (**100% refund**) within **15 min** of payment; **25% fee (75% refund)** after 15 min; **50% refund (50% kept)** if uncollected after **6 hours**. | Gives students flexibility when schedules change while protecting the hall against late cancellations and unclaimed food waste. | **Students** (fair refunds) & **Hall Budget** (waste protection) |
+| **3-Hour Meal Reservation (`Booked`)** | Once paid, the meal is reserved for **3 hours** with a live countdown in the Receipt screen. | Lets busy students between classes or late studio sessions pay ahead and collect when free without food running out. | **Students** (guaranteed meal) & **Kitchen** (predictable demand) |
+| **Tiered Cancellation & 3h Uncollected Refund** | Free cancel (**100% refund**) within **15 min** of payment; **25% fee (75% refund)** after 15 min; **50% refund (50% kept)** if uncollected after **3 hours**. | Gives students flexibility when schedules change while protecting the hall against late cancellations and unclaimed food waste. | **Students** (fair refunds) & **Hall Budget** (waste protection) |
 | **Single-Use Receipt QR + 6-Digit Backup Code** | Paid orders show a Receipt QR (accessible from History even if the app closes) plus a 6-digit backup code; permanently invalidated on 1st serving scan. | Prevents receipt screenshot sharing or double collection, while the 6-digit code keeps lines moving if a camera/QR fails. | **Serving Staff** (no double serving) & **Students** (never lose proof) |
 | **Continuous QR Scanner** | Camera stays open after each scan showing green confirmation (student name + items) or red rejection. | Avoids extra taps during peak lunch hours so counter queues move in 1–2 seconds per student. | **Serving Staff** & **Waiting Students** |
 | **Student Order History** | Records hall name, items, total, payment method, order time, payment time, status, and any refund/fee. | Helps students track monthly dining spending and show verified meal records for hall dues or scholarships. | **Students** |
@@ -38,50 +38,41 @@ Previously, hall dining operated manually: students walked to a hall without kno
 
 ---
 
-## 3. Teacher / Viva Question Bank
-*(Non-technical questions focused on system thinking, design decisions, user cases, real-world scenarios, and security.)*
+## 3. Teacher / Viva Question Bank (Tough & Skeptical Examiner Questions)
+*(Blunt, skeptical, "devil's advocate" questions a tough examiner asks to challenge every design choice—just questions, no answers.)*
 
-### A. System Purpose & Architecture Decisions
-1. Why did you decide to build two separate mobile applications for Students and Admins instead of one single app with a role-selection screen?
-2. Why was a local server hosted on a hall computer chosen over a cloud-hosted server? What trade-offs does this introduce if a student wants to order from outside the campus Wi-Fi?
-3. Why did you include six separate residential halls under one shared backend instead of building six independent systems?
-4. Why does the system store food names in Bangla while keeping navigation and action labels in English?
-5. Why is the "Day Close" feature designed so managers enter the cooked quantity at the *end* of the day rather than at the start of the morning?
-6. Which real-world problems raised during your user interviews did you deliberately leave out of this version, and why?
-
-### B. Design & User Experience (UX)
-7. Why are menu items grouped into categories with a live `Sold out` label instead of hiding finished items completely from the list?
-8. Why does the student's receipt remain accessible from the History tab even after closing and reopening the app?
-9. Why did you include a 6-digit backup code alongside the QR code on the receipt screen?
-10. Why does the Admin scanner stay open continuously after each scan instead of closing back to the home screen?
-11. How does the interface prevent a student from accidentally ordering items from two different halls in a single cart?
-12. Why did you choose a minimal layout with only essential tabs rather than adding dashboards, charts, or extra settings on every screen?
-
-### C. User Cases & Role Separation
-13. Why are Admin accounts split into **Serving** and **Administrative** categories, and what could go wrong if both had the same permissions?
-14. Why are students allowed to browse and order from *any* of the six halls, whereas an Admin can only view and manage *their own* hall?
-15. How does the system ensure accountability when multiple Serving staff members confirm cash payments and hand out meals during the same shift?
-16. What information does a student's Order History preserve, and why are timestamps for *both* ordering and payment stored separately?
-17. How does the Day Close report help a Hall Manager plan the next day's cooking quantities?
-
-### D. Real-World User Scenarios & Edge Cases
-18. What happens if a student places a Cash order and then forgets to go to the cashier desk, or changes their mind before paying?
-19. Why does the 10-minute payment time limit apply **only** to Cash QR orders and not to bKash orders?
-20. A student pays for lunch at 12:00 PM so their meal is reserved, but gets stuck in a lab and arrives at 4:30 PM. How does the system handle this?
-21. What happens if the same student arrives at 6:30 PM (after 6 hours) to collect their paid meal? Why is 50% refunded instead of 0% or 100%?
-22. Why is order cancellation free within the first 15 minutes after payment, while cancelling after 15 minutes deducts 25%?
-23. What happens if a student's phone battery dies right after paying by bKash or Cash at the desk? How can they still claim their food?
-24. How does the system handle a scenario where a hall runs out of an item *while* an unpaid cash student is still walking toward the cashier?
-25. What happens if a cashier tries to enter a cooked quantity at Day Close that is lower than the number of plates already sold? Why should the system block that?
-26. How does the system handle a student who wants to eat at a friend's hall without having to register a second account?
-27. Since the current bKash option simulates instant payment without a live merchant gateway, what real-world scenario could fail if deployed as-is without integrating a real gateway?
-
-### E. Security, Fraud Prevention & Integrity
-28. How does the system prevent a student from taking a screenshot of their paid QR receipt and sending it to a friend so both can collect food?
-29. What stops a student from eating first and walking away without paying under the new workflow?
-30. What prevents a student from showing an *unpaid* Cash Payment QR at the food serving counter instead of the cashier desk?
-31. What prevents an Admin from Hall A from scanning or confirming a student's order that was placed for Hall B?
-32. How does the system stop outsiders or pranksters from creating dozens of fake student accounts to flood a hall with orders?
-33. Currently, any user with the Admin app and a valid email OTP can register as an Admin of a hall. What security risk does this create, and how would you fix it in the next version?
-34. Why should a cancelled, expired, or already-served order's QR code immediately stop working on the server rather than relying only on hiding it in the phone app?
-35. What happens if a Serving staff member tries to open menu-editing or daily sales history screens? How is that restriction enforced?
+1. Why did you even put a QR code system in here? What is the point of it? Did anyone even ask you for QR, or did you just add it to look fancy? Paper tokens worked fine for decades!
+2. Why did you use Email for login and registration instead of University Registration Number / Student ID? If I want to log in with my student ID without giving my Gmail, why can't I?
+3. Why on earth did you build TWO separate apps? Couldn't one app handle both Student and Admin? Are you trying to waste phone storage?
+4. Why is your server running on a local PC instead of the cloud? If the hall PC hangs, gets unplugged, or power goes out, the entire dining system dies—did you even think about that?
+5. Your "Pay with bKash" button doesn't actually deduct real money from a bKash account! Are you trying to fool the examiner with a fake payment button?
+6. Why did you keep Cash at all if this is supposed to be an automated digital system? Keeping cash just brings back the same crowd at the desk!
+7. Why does Cash have a 10-minute timer while bKash has no timer? Why create two different rules for two payment buttons?
+8. Why should paid food stay reserved for 3 whole hours? After 2–3 hours the rice and curry will go cold or spoil—who wants 3-hour-old cold food?
+9. If a student doesn't show up for 3 hours and wastes the hall's food, why are you refunding 50% of their money?! Why not deduct 100% as a penalty?
+10. Why is cancellation free for the first 15 minutes? Within those 15 minutes, other hungry students might have seen `Sold out` and walked away—who pays for that lost sale?
+11. And why 25% after 15 minutes? Why not 20% or 30% or 50%? Did you just make up 15 minutes, 25%, and 3 hours out of thin air?
+12. Why are the food names in Bangla while all the buttons and tabs are in English? Do SUST university students not know English food names, or did you just forget to translate the rest of the app?
+13. Why did you split Admins into `Serving` and `Administrative`? Hall dining only has 2 or 3 workers—can't one person handle both?
+14. Why can a student from a Male hall order from a Female hall, or vice versa? Have you forgotten how residential halls actually work on campus?
+15. What is stopping a student from downloading the Admin app, verifying their own Gmail OTP, and registering themselves as an Admin of Shah Paran Hall to change prices to ৳1?
+16. You claim you took 31 interviews, yet all 6 staff interviews are from Bijoy 24 Hall! Do the staff at the other 5 halls have nothing to say, or were you just too lazy to walk there?
+17. What if a student's phone battery dies right after paying? Are they supposed to stay hungry because your "smart" app needs a screen?
+18. You added a 6-digit backup code for when the QR fails—if a 6-digit code works, why even bother with QR codes and a camera scanner in the first place?!
+19. Why can't a student cancel or edit just *one* item in a paid order instead of cancelling the whole order?
+20. If a student pays by bKash and wants one extra cup of tea, why do they have to make a brand new order and stand with two tokens?
+21. Why does the Admin have to type the `Cooked` quantity at the *end* of the day in `Day Close`? What stops a dishonest manager from typing a lower cooked number to hide wasted food or pocket cash?
+22. If the hall manager forgets to do `Day Close` at night, your whole waste report shows "not closed"—doesn't that make the feature useless?
+23. What happens if 150 students rush the counter at 1:15 PM and your hall Wi-Fi drops? Everyone will blame your app and break the counter!
+24. Why is there no "Forgot Password" button? If a student forgets their password, are they locked out of eating forever?
+25. Why is there no food rating or complaint button? If the hall serves half-cooked rice or stale chicken, where does the student complain?
+26. Why did you show `Sold out` items on the menu instead of just hiding them? Why tease hungry students with food they can't buy?
+27. Why do you save both `Ordered` time and `Paid` time in History? Isn't one timestamp enough?
+28. If a student pays Cash to the cashier and the cashier forgets to scan their QR in the rush, the order expires in 10 minutes—then who is responsible for the missing money?
+29. What stops a student from ordering 200 plates of `সিঙ্গারা` on Cash, never paying, and blocking the hall's menu for 10 minutes?
+30. If a student uses a friend's phone to log in and forgets to log out, their friend can scan their QR and steal their lunch—how is that "secure"?
+31. Why didn't you include a monthly meal subscription or prepaid hall card? Every university student eats on a monthly mess, not per-plate!
+32. What if the hall computer's clock is wrong by 30 minutes? Does every single timer and refund calculation break?
+33. Why did you copy/keep the basic structure from an earlier canteen app (`E-Cafetaria`) instead of designing something completely new from scratch?
+34. If a Serving staff member already has a read-only `Orders` list, why can't they just tap a button on the list to mark an order "Served" instead of scanning a QR?
+35. Why didn't you make an iOS or Web version? What about students who use iPhones or only have a laptop?

@@ -6,7 +6,7 @@
 
 ## Vision (problem statement)
 
-Previously students came to the dining hall, saw the food, paid and took it. This gave rise to problems: students arrive and the food they want is gone, some leave without paying, nobody knows prices or what other halls cooked, busy students want paid meals reserved, and at the end of the day staff cannot say how much was sold or wasted. The new system keeps the login, payment and app structure of the E-Cafetaria and adds 6 halls, Serving vs. Administrative admin categories, bKash/Cash QR payment (10-minute timer on Cash only), 6-hour meal reservation with tiered cancellation/refund rules, single-use receipt QR, history and day-end accounting.
+Previously students came to the dining hall, saw the food, paid and took it. This gave rise to problems: students arrive and the food they want is gone, some leave without paying, nobody knows prices or what other halls cooked, busy students want paid meals reserved, and at the end of the day staff cannot say how much was sold or wasted. The new system keeps the login, payment and app structure of the E-Cafetaria and adds 6 halls, Serving vs. Administrative admin categories, bKash/Cash QR payment (10-minute timer on Cash only), 3-hour meal reservation with tiered cancellation/refund rules, single-use receipt QR, history and day-end accounting.
 
 ## Problems → status
 
@@ -27,7 +27,7 @@ Previously students came to the dining hall, saw the food, paid and took it. Thi
 | P-17 / P-18 | No sales and waste accounting | Day close + admin history |
 | P-19 | Hall data separation | Hall-scoped admin |
 | P-20 | Role separation | Serving vs Administrative |
-| P-21 | Meal reservation & late/unclaimed cancellation fairness | 6h paid reservation (50% refund if unclaimed > 6h); free cancel ≤ 15m, 25% fee > 15m |
+| P-21 | Meal reservation & late/unclaimed cancellation fairness | 3h paid reservation (50% refund if unclaimed > 3h); free cancel ≤ 15m, 25% fee > 15m |
 
 ## Deferred (not solved in this version)
 

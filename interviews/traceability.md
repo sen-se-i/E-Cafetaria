@@ -15,7 +15,7 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 | Interview | Hall | Problem raised (their words, shortened) | Problem ID | User story | Req. | Status |
 |---|---|---|---|---|---|---|
 | user_01 Tanvir | Shah Paran | "The item I wanted is already finished. Nobody tells us what is left." | P-01 No live menu/availability | US-S01 As a student, I want to see my hall's menu and sold-out items on my phone so that I do not go for food that is finished. | FR-02 | Solved |
-| user_25 Redwan | Shah Paran | "Need to reserve my meal hours before studio ends so dinner does not finish." | P-01, P-21 | US-S01 / US-S11 As a student, I want live availability and 6-hour paid reservation so I can collect dinner after studio. | FR-02, FR-16 | Solved |
+| user_25 Redwan | Shah Paran | "Need to reserve my meal hours before studio ends so dinner does not finish." | P-01, P-21 | US-S01 / US-S11 As a student, I want live availability and 3-hour paid reservation so I can collect dinner after studio. | FR-02, FR-16 | Solved |
 | user_02 Sabbir | Bijoy 24 | "I never know the price until I ask the server." | P-02 Unknown prices | US-S02 As a student, I want to see each item's price so that I know what I pay. | FR-02 | Solved |
 | user_24 Labiba | Fatimah | "I am told the total only after picking the food." | P-02 | US-S03 As a student, I want to see a running total before paying so that I do not put items back. | FR-04 / FR-05 | Solved |
 | user_03 Mahmudul | Syed Mujtaba Ali | "I must walk to another hall or ask a friend to know what they cooked." | P-03 Cannot see other halls | US-S04 As a student, I want to filter by hall and see any hall's menu so that I can choose where to eat. | FR-03 | Solved |
@@ -26,12 +26,12 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 | user_07 Rakib | Shah Paran | "The paper token gets lost or wet." | P-07 Paper tokens | US-S08 As a student, I want my receipt in the app instead of paper so that I cannot lose it. | FR-07 | Solved |
 | user_13 Anik | Shah Paran | "My phone switched off and I had no proof." | P-07 | US-S09 As a student, I want my receipt to reopen from history after I close or restart the app so that I never lose it before eating. | FR-07, FR-08 | Solved |
 | user_08 Imran | Bijoy 24 | "A senior took my food using a token he found." | P-08 Shared/stolen receipt | US-S10 As a student, I want each receipt to be usable only once so that nobody else can take my food. | FR-07 | Solved |
-| user_09 Shafiul | Syed Mujtaba Ali | "Need to reserve my meal and collect it hours later." | P-21 Meal reservation & cancellation | US-S11 As a student, I want my paid meal reserved for up to 6 hours so that I can collect it when classes end. | FR-04, FR-16, NFR-01 | Solved |
+| user_09 Shafiul | Syed Mujtaba Ali | "Need to reserve my meal and collect it hours later." | P-21 Meal reservation & cancellation | US-S11 As a student, I want my paid meal reserved for up to 3 hours so that I can collect it when classes end. | FR-04, FR-16, NFR-01 | Solved |
 | user_10 Tasnim | Ayesha Siddiqa | "No change for ৳500 notes." | P-10 Cash change problems | US-S12 As a student, I want to pay the exact amount by bKash so that I do not need change. | FR-04 | Solved |
 | user_20 Nayeem | Bijoy 24 | "I do not like carrying cash; dining only accepts cash." | P-10 | US-S12 | FR-04 | Solved |
 | user_11 Sumaiya | Begum Sirajunnesa | "I cannot remember how much I spent this month." | P-11 No spending record | US-S13 As a student, I want a history of my meals and amounts so that I can track my budget. | FR-08 | Solved |
 | user_14 Shawon | Bijoy 24 | "I need to prove where and when I ate for dues/scholarship." | P-11 | US-S14 As a student, I want history to show hall, items, amount, order and payment time so that I can prove my meals. | FR-08 | Solved |
-| user_12 Jannatul | Fatimah | "Unpaid cash holds waste food, while paid students need a 6h reservation window." | P-12, P-21 | US-S15 As a student, I want unpaid cash orders to expire in 10 min and paid meals reserved for 6h with fair refunds. | FR-06, FR-16, FR-17 | Solved |
+| user_12 Jannatul | Fatimah | "Unpaid cash holds waste food, while paid students need a 3h reservation window." | P-12, P-21 | US-S15 As a student, I want unpaid cash orders to expire in 10 min and paid meals reserved for 3h with fair refunds. | FR-06, FR-16, FR-17 | Solved |
 | user_15 Habibur | Syed Mujtaba Ali | "The board mixes snacks, rice and drinks." | P-13 Unorganised menu | US-S16 As a student, I want items grouped by category so that I find food fast. | FR-02 | Solved |
 | user_16 Maliha | Ayesha Siddiqa | "Names are in different spellings; first-year girls misread them." | P-14 Language | US-S17 As a student, I want food names in Bangla so that I order the right thing. | NFR-03 | Solved |
 | user_17 Rubina | Begum Sirajunnesa | "Anyone can pretend to be a student; fake accounts." | P-15 Fake accounts | US-S18 As a student, I want registration verified by my email so that only real users register. | FR-01, FR-15 | Solved |
@@ -44,7 +44,7 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 
 | Interview | Hall / category | Problem raised | Problem ID | User story | Req. | Status |
 |---|---|---|---|---|---|---|
-| admin_01 Kamrul | Bijoy 24 / Administrative | "Agree to paid meal reservation only with 6h limit (50% fee), 15m free cancel / 25% later fee, and day-end waste tracking." | P-17, P-21 | US-A01 / US-A11 As an administrative admin, I want reservation limits, fee/refund tracking, and day-end waste accounting. | FR-12, FR-16, FR-17 | Solved |
+| admin_01 Kamrul | Bijoy 24 / Administrative | "Agree to paid meal reservation only with 3h limit (50% fee), 15m free cancel / 25% later fee, and day-end waste tracking." | P-17, P-21 | US-A01 / US-A11 As an administrative admin, I want reservation limits, fee/refund tracking, and day-end waste accounting. | FR-12, FR-16, FR-17 | Solved |
 | admin_01 Kamrul | Bijoy 24 / Administrative | "I need sales history by date, cash vs bKash." | P-18 No history | US-A02 As an administrative admin, I want a date-wise history so that I can review sales. | FR-13 | Solved |
 | admin_02 Karim | Bijoy 24 / Serving | "Students leave without paying; drawer is short." | P-05 | US-A03 As serving staff, I want to confirm a cash payment by scanning the student's QR so that food is only served after payment. | FR-05 | Solved |
 | admin_03 Shahidul | Bijoy 24 / Administrative | "Other halls' data could mix with mine." | P-19 Hall data separation | US-A04 As an admin, I want to see and change only my own hall's data so that halls do not interfere. | FR-09 | Solved |
@@ -76,7 +76,7 @@ Hall coverage: students cover all 6 halls (Shah Paran, Bijoy 24, Syed Mujtaba Al
 | FR-13 | Date-wise history: orders, revenue, cash vs bKash, cooked/sold/wasted, staff activity. | US-A02, A08 | admin_01, 05 | `history_page.dart` (admin), `GET /admin/history` |
 | FR-14 | Administrative admins manage the menu, prices and sold-out toggle of their hall. | US-S01 | user_01, 25 | `menu_manage_page.dart` |
 | FR-15 | Email verification code (OTP) at registration. | US-S18 | user_17 | `/auth/send-otp` |
-| FR-16 | Paid meals stay **booked/reserved for 6 hours** (`pickup_expires_at`). If not collected within 6 hours, order expires (`pickup_expired`) with **50% refunded** and **50% deducted**. | US-S11, A11 | user_09, 25; admin_01–03 | `expireOrders()` in `server.js`, `receipt_page.dart` |
+| FR-16 | Paid meals stay **booked/reserved for 3 hours** (`pickup_expires_at`). If not collected within 3 hours, order expires (`pickup_expired`) with **50% refunded** and **50% deducted**. | US-S11, A11 | user_09, 25; admin_01–03 | `expireOrders()` in `server.js`, `receipt_page.dart` |
 | FR-17 | Student order cancellation: free (**100% refund**, 0% fee) within **15 minutes** of payment; **25% fee deducted (75% refund)** after 15 minutes. | US-S22, A11 | user_23; admin_01, 03 | `POST /orders/:id/cancel`, `receipt_page.dart`, `history_page.dart` |
 | NFR-01 | Receipt scan completes in about 1–2 seconds; the scanner needs no extra taps. | US-S11, S19, A07 | user_09, 19; admin_04 | continuous scanner, server-side atomic redeem |
 | NFR-02 | One shared server for all six halls. | — (design decision) | — | `server.js` |

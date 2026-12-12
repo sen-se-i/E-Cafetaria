@@ -14,4 +14,4 @@
 4. **Q:** How should payment and receipts work for you?  
    **A:** I accept paying cash within 10 minutes at the desk, and if someone cancels after paying, partial refund rules seem fair.
 5. **Q:** Anything else you wish for?  
-   **A:** Show both the cash payment deadline and the 6-hour pickup window clearly.
+   **A:** Show both the cash payment deadline and the 3-hour pickup window clearly.

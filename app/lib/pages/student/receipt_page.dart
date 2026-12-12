@@ -5,7 +5,7 @@ import '../../common.dart';
 
 /// Shows an order's live state:
 ///  pending cash → payment QR + 10 min countdown
-///  paid         → reserved receipt QR (6h pickup window) + cancel with refund policy
+///  paid         → reserved receipt QR (3h pickup window) + cancel with refund policy
 ///  served / cancelled / expired → status message (record stays in History)
 class ReceiptPage extends StatefulWidget {
   final int orderId;
@@ -134,7 +134,7 @@ class _ReceiptPageState extends State<ReceiptPage> with Poller {
               else if (x['status'] == 'cancelled')
                 Center(child: Text('❌ Order cancelled. Refund: ${taka(x['refund_amount'] ?? 0)} (Fee: ${taka(x['fee_amount'] ?? 0)})', style: const TextStyle(fontSize: 16), textAlign: TextAlign.center))
               else if (x['status'] == 'pickup_expired')
-                Center(child: Text('⏰ 6-hour pickup time expired.\n50% refunded (${taka(x['refund_amount'] ?? 0)}), 50% deducted.', style: const TextStyle(fontSize: 16), textAlign: TextAlign.center))
+                Center(child: Text('⏰ 3-hour pickup time expired.\n50% refunded (${taka(x['refund_amount'] ?? 0)}), 50% deducted.', style: const TextStyle(fontSize: 16), textAlign: TextAlign.center))
               else
                 const Center(child: Text('❌ Cash payment time expired. Order cancelled.', style: TextStyle(fontSize: 16))),
               const Divider(height: 32),

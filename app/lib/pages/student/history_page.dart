@@ -8,7 +8,7 @@ const _statusText = {
   'paid': 'Reserved (Paid)',
   'served': 'Eaten ✅',
   'cancelled': 'Cancelled',
-  'pickup_expired': '6h Expired (50% refund)',
+  'pickup_expired': '3h Expired (50% refund)',
   'expired': 'Expired — not paid',
 };
 

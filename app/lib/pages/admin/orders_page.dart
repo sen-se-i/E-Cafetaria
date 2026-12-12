@@ -31,7 +31,7 @@ class _OrdersPageState extends State<OrdersPage> with Poller {
     'paid': 'RESERVED — NOT SERVED',
     'served': 'SERVED',
     'cancelled': 'CANCELLED',
-    'pickup_expired': '6H EXPIRED',
+    'pickup_expired': '3H EXPIRED',
   };
 
   @override

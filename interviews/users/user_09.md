@@ -10,7 +10,7 @@
 2. **Q:** How does that affect you in practice?  
    **A:** I often finish eating in 5 minutes or miss lunch, and sometimes I need to reserve my food and collect it a couple of hours later.
 3. **Q:** What would you expect a Hall Dining app to do about it?  
-   **A:** Let me pay in advance so my meal stays booked/reserved for me until I arrive (even 3–5 hours later).
+   **A:** Let me pay in advance so my meal stays booked/reserved for me until I arrive (even 1–3 hours later).
 4. **Q:** How should payment and receipts work for you?  
    **A:** Pay by bKash with no payment countdown, or pay cash fast; and let me cancel free if I cancel right away.
 5. **Q:** Anything else you wish for?  
