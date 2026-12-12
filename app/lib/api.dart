@@ -42,6 +42,13 @@ class Api {
   static Future<Map<String, dynamic>> sendOtp(String email, String role) async =>
       Map<String, dynamic>.from(await call('POST', '/auth/send-otp', {'email': email, 'role': role}));
 
+  static Future<Map<String, dynamic>> forgotOtp(String email, String role) async =>
+      Map<String, dynamic>.from(await call('POST', '/auth/forgot-otp', {'email': email, 'role': role}));
+
+  static Future<void> resetPassword(String email, String otp, String pw, String role) async {
+    await call('POST', '/auth/reset-password', {'email': email, 'otp': otp, 'password': pw, 'role': role});
+  }
+
   static Future<List> halls() async => await call('GET', '/halls');
 
   static Future<void> login(String email, String pw, String role,

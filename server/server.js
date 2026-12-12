@@ -190,6 +190,43 @@ route('POST', '/auth/register', null, ({ body }) => {
   return login(email, password, role);
 });
 
+route('POST', '/auth/forgot-otp', null, async ({ body }) => {
+  const email = String(body.email || '').trim().toLowerCase();
+  const role = body.role === 'admin' ? 'admin' : 'student';
+  if (!emailRe.test(email)) throw new HttpErr(400, 'Enter a valid email');
+  const u = db.prepare('SELECT id FROM users WHERE email=? AND role=?').get(email, role);
+  if (!u) throw new HttpErr(404, `No ${role} account found with this email`);
+  const code = String(crypto.randomInt(100000, 999999));
+  db.prepare('INSERT OR REPLACE INTO otps(email,code,role,expires_at,attempts) VALUES(?,?,?,?,0)').run(email, code, `reset_${role}`, Date.now() + 10 * 60 * 1000);
+  let emailed;
+  try { emailed = await sendOtpMail(email, code, `${role} password reset`); } catch (err) {
+    console.error('SMTP error:', err.message);
+    throw new HttpErr(502, 'Failed to send OTP email. Check server Gmail settings');
+  }
+  return { ok: true, emailed };
+});
+
+route('POST', '/auth/reset-password', null, ({ body }) => {
+  const email = String(body.email || '').trim().toLowerCase();
+  const otp = String(body.otp || '').trim();
+  const password = String(body.password || '');
+  const role = body.role === 'admin' ? 'admin' : 'student';
+  if (!emailRe.test(email) || !otp || password.length < 4) throw new HttpErr(400, 'Valid email, OTP and new password (min 4) required');
+  const otpRole = `reset_${role}`;
+  const row = db.prepare('SELECT * FROM otps WHERE email=? AND role=?').get(email, otpRole);
+  if (!row) throw new HttpErr(400, 'Request OTP first');
+  if (Date.now() > row.expires_at) { db.prepare('DELETE FROM otps WHERE email=?').run(email); throw new HttpErr(400, 'OTP expired. Request a new code'); }
+  if (row.attempts >= 5) { db.prepare('DELETE FROM otps WHERE email=?').run(email); throw new HttpErr(429, 'Too many attempts. Request a new OTP'); }
+  if (row.code !== otp) { db.prepare('UPDATE otps SET attempts = attempts + 1 WHERE email=?').run(email); throw new HttpErr(400, 'Invalid OTP'); }
+  const u = db.prepare('SELECT id FROM users WHERE email=? AND role=?').get(email, role);
+  if (!u) throw new HttpErr(404, 'Account not found');
+  const salt = crypto.randomBytes(8).toString('hex');
+  db.prepare('UPDATE users SET salt=?, hash=? WHERE id=?').run(salt, hashPw(password, salt), u.id);
+  db.prepare('DELETE FROM otps WHERE email=?').run(email);
+  db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id);
+  return { ok: true };
+});
+
 route('POST', '/auth/login', null, ({ body }) => login(body.email, body.password, body.role));
 function login(email, pw, expectedRole) {
   const u = db.prepare('SELECT * FROM users WHERE email=?').get(String(email || '').trim().toLowerCase());

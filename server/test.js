@@ -107,6 +107,17 @@ const login = async (email, password, role) => (await call('POST', '/auth/login'
     // hall isolation for admin: register a Hall 2 admin directly
     const hAdm = await call('POST', '/auth/register', null, { email: 'x@y.com', name: 'x', password: '1234', otp: '1', role: 'admin', hall_id: 2, admin_type: 'serving' });
     ok(hAdm.s === 400, 'register without OTP rejected');
+
+    // forgot password OTP flow
+    ok((await call('POST', '/auth/forgot-otp', null, { email: 'student@dining.com', role: 'admin' })).s === 404, 'forgot-otp enforces role');
+    ok((await call('POST', '/auth/forgot-otp', null, { email: 'student@dining.com', role: 'student' })).s === 200, 'forgot-otp sends code');
+    const d3 = new DatabaseSync(dbFile);
+    const otpRow = d3.prepare('SELECT code FROM otps WHERE email=?').get('student@dining.com');
+    d3.close();
+    ok((await call('POST', '/auth/reset-password', null, { email: 'student@dining.com', otp: '000000', password: 'newpw', role: 'student' })).s === 400, 'reset-password rejects wrong OTP');
+    ok((await call('POST', '/auth/reset-password', null, { email: 'student@dining.com', otp: otpRow.code, password: 'newpw', role: 'student' })).s === 200, 'reset-password updates password');
+    ok((await call('POST', '/auth/login', null, { email: 'student@dining.com', password: '1234', role: 'student' })).s === 401, 'old password rejected');
+    ok((await call('POST', '/auth/login', null, { email: 'student@dining.com', password: 'newpw', role: 'student' })).s === 200, 'new password logs in');
   } catch (err) { fail++; console.error(err); }
   srv.kill();
   try { fs.unlinkSync(dbFile); } catch {}
