@@ -13,4 +13,10 @@ app/.flutter-plugins-dependencies
 app/android/.gradle/
 app/android/.kotlin/
 app/android/local.properties
+explaination apks/**/build/
+explaination apks/**/.dart_tool/
+explaination apks/**/android/.gradle/
+explaination apks/**/android/.kotlin/
+explaination apks/**/android/local.properties
+explaination apks/**/.flutter-plugins-dependencies
 *.log
