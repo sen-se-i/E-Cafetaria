@@ -37,7 +37,7 @@ class _LoginPageState extends State<LoginPage> {
     if (!email.text.contains('@')) return toast(context, 'Enter a valid email');
     if (mode == 'register') {
       if (name.text.trim().isEmpty) return toast(context, 'Enter your name');
-      if (hallId == null) return toast(context, 'Select your hall');
+      if (isAdmin && hallId == null) return toast(context, 'Select your hall');
       if (isAdmin && adminType == null) return toast(context, 'Select admin category');
     }
     setState(() => busy = true);
@@ -93,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
       otp.clear();
       pw.clear();
     });
-    if (m == 'register' && halls.isEmpty) loadHalls();
+    if (m == 'register' && isAdmin && halls.isEmpty) loadHalls();
   }
 
   @override
@@ -125,28 +125,26 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 12),
                 ],
                 TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: deco('Email')),
-                if (mode == 'register') ...[
+                if (mode == 'register' && isAdmin) ...[
                   const SizedBox(height: 12),
                   DropdownButtonFormField<int>(
                     initialValue: hallId,
                     isExpanded: true,
-                    decoration: deco(isAdmin ? 'Your hall (you will manage this hall)' : 'Your hall'),
+                    decoration: deco('Your hall (you will manage this hall)'),
                     items: [for (final h in halls) DropdownMenuItem<int>(value: h['id'], child: Text(h['name']))],
                     onChanged: (v) => setState(() => hallId = v),
                   ),
-                  if (isAdmin) ...[
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      initialValue: adminType,
-                      isExpanded: true,
-                      decoration: deco('Admin category'),
-                      items: const [
-                        DropdownMenuItem(value: 'serving', child: Text('Serving (payment & food serving)')),
-                        DropdownMenuItem(value: 'administrative', child: Text('Administrative (menu, reports)')),
-                      ],
-                      onChanged: (v) => setState(() => adminType = v),
-                    ),
-                  ],
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    initialValue: adminType,
+                    isExpanded: true,
+                    decoration: deco('Admin category'),
+                    items: const [
+                      DropdownMenuItem(value: 'serving', child: Text('Serving (payment & food serving)')),
+                      DropdownMenuItem(value: 'administrative', child: Text('Administrative (menu, reports)')),
+                    ],
+                    onChanged: (v) => setState(() => adminType = v),
+                  ),
                 ],
                 const SizedBox(height: 16),
                 SizedBox(width: double.infinity, height: 48, child: FilledButton(onPressed: busy ? null : requestOtp, child: const Text('Send OTP'))),

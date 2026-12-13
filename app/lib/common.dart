@@ -4,7 +4,7 @@ import 'api.dart';
 import 'pages/login_page.dart';
 
 const appRole = String.fromEnvironment('APP_ROLE', defaultValue: 'student');
-const appName = 'SUST Hall Dining';
+const appName = 'CampusBite';
 
 void toast(BuildContext c, String m) => ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text(m)));
 

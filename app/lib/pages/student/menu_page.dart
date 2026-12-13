@@ -27,7 +27,12 @@ class _MenuPageState extends State<MenuPage> {
   Future<void> init() async {
     try {
       final h = await Api.halls();
-      if (mounted) setState(() => halls = h);
+      if (mounted) {
+        setState(() {
+          halls = h;
+          if (hallId == null && h.isNotEmpty) hallId = h.first['id'];
+        });
+      }
       await load();
     } catch (e) {
       if (mounted) setState(() => error = '$e');
@@ -91,7 +96,7 @@ class _MenuPageState extends State<MenuPage> {
           child: RefreshIndicator(
             onRefresh: load,
             child: ListView(children: [
-              if (hallId != Api.user?['hall_id'])
+              if (Api.user?['hall_id'] != null && hallId != Api.user?['hall_id'])
                 Container(
                   color: Colors.amber.shade100,
                   padding: const EdgeInsets.all(8),

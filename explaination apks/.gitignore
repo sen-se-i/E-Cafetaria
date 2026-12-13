@@ -1,0 +1,16 @@
+# Local database & secrets
+server/*.db*
+server/.env
+server/node_modules/
+
+# Built APKs (built via documented flutter build commands)
+apk/
+
+# Flutter / Android build artifacts
+app/build/
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+*.log
